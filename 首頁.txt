@@ -1,0 +1,2044 @@
+Page: NTNU INSUREWISE | 尊榮保險比價編輯
+
+```html
+<!DOCTYPE html><html lang="zh-TW"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="view-transition" content="same-origin">
+  <link rel="prefetch" href="https://draft-11c2daca-ab5e-4475-830b-2b8c477af5db.preview.superdesign.dev" as="document">
+  <link rel="prefetch" href="https://draft-419b2c2d-7269-4077-8196-d114c01a7c90.preview.superdesign.dev" as="document">
+  <link rel="prefetch" href="https://draft-262c6f0f-1a9d-411f-a6a5-a665d290acbf.preview.superdesign.dev" as="document">
+  <link rel="prefetch" href="https://draft-61655b42-1470-4ca5-ad96-0a92bdb4a1c4.preview.superdesign.dev" as="document">
+  <title>NTNU INSUREWISE | 尊榮保險比價編輯</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+
+    html { background-color: #f5ede6; }
+
+    ::view-transition-old(main-nav),
+    ::view-transition-new(main-nav),
+    ::view-transition-old(floating-ai),
+    ::view-transition-new(floating-ai) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(main-content) {
+      animation: 0.25s ease-out both fade-out;
+    }
+
+    ::view-transition-new(main-content) {
+      animation: 0.25s ease-in 0.1s both fade-in;
+    }
+
+    @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    
+    body {
+      font-family: 'League Spartan', sans-serif;
+      background-color: #f5ede6;
+      color: #2a2a2a;
+      margin: 0;
+    }
+
+    .luxury-ease {
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-text {
+      font-size: 8vw;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .staggered-grid > div:nth-child(even) {
+      transform: translateY(100px);
+    }
+
+    .grayscale-reveal {
+      filter: grayscale(100%);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .group:hover .grayscale-reveal,
+    .grayscale-reveal:hover {
+      filter: grayscale(0%);
+      transform: scale(1.05);
+    }
+
+    .floating-badge {
+      animation: bounce-slow 4s ease-in-out infinite;
+    }
+
+    @keyframes bounce-slow {
+      0%, 100% { transform: translateY(-5%); }
+      50% { transform: translateY(5%); }
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-up.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass-nav {
+      background: rgba(245, 237, 230, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(42, 42, 42, 0.05);
+    }
+
+    .utility-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+    }
+
+    .portfolio-overlay {
+      opacity: 0;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+
+    .btn-luxury {
+      background-color: #2a2a2a;
+      color: #f5ede6;
+      padding: 12px 32px;
+      border-radius: 9999px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-size: 12px;
+    }
+
+    .triangle-pointer {
+      width: 0; height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid currentColor;
+    }
+
+    .chat-window {
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chat-window.active {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .finfo-filter-pill {
+      padding: 8px 24px;
+      border: 1px solid rgba(42, 42, 42, 0.1);
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      transition: all 0.3s ease;
+    }
+    .finfo-filter-pill:hover, .finfo-filter-pill.active {
+      background-color: #2a2a2a;
+      color: #f5ede6;
+    }
+  </style>
+  <style>sd-component { display: block; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/petite-vue@0.4.1/dist/petite-vue.iife.js" defer init></script>
+</head>
+<body>
+  <div class="min-h-screen flex flex-col">
+    <!-- 1. Navigation -->
+    <!-- component: GlobalNavigation (48ab5cce-364d-44cc-951e-6fd574221f5a) -->
+<div v-scope="{ ...{&quot;activeItem&quot;:&quot;home&quot;,&quot;homeHref&quot;:&quot;#&quot;,&quot;compareHref&quot;:&quot;https://draft-419b2c2d-7269-4077-8196-d114c01a7c90.preview.superdesign.dev&quot;,&quot;servicesHref&quot;:&quot;https://draft-11c2daca-ab5e-4475-830b-2b8c477af5db.preview.superdesign.dev&quot;,&quot;aboutHref&quot;:&quot;#about&quot;,&quot;knowledgeHref&quot;:&quot;#knowledge&quot;,&quot;ctaHref&quot;:&quot;https://draft-61655b42-1470-4ca5-ad96-0a92bdb4a1c4.preview.superdesign.dev&quot;}, $emit() {} }" style="view-transition-name: main-nav">
+<nav class="fixed top-0 left-0 w-full h-[80px] z-50 bg-[#f5ede6]/90 backdrop-blur-xl border-b border-[#2a2a2a]/5 flex items-center px-12 justify-between">
+  <a :href="homeHref" id="nav-home-link" class="text-xl font-black tracking-tighter uppercase" :class="{ 'text-neutral-500': activeItem === 'home' }">NTNU INSUREWISE</a>
+  <div class="hidden lg:flex items-center gap-12">
+    <a :href="compareHref" id="nav-compare-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'compare' }">保險比價系統</a>
+    <a :href="servicesHref" id="nav-services-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'services' }">專業保障服務</a>
+    <a :href="aboutHref" id="nav-about-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'about' }">關於我們</a>
+    <a :href="knowledgeHref" id="nav-knowledge-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'knowledge' }">保險知識庫</a>
+  </div>
+  <a :href="ctaHref" id="cta-signup-btn" class="bg-[#2a2a2a] text-[#f5ede6] py-[12px] px-[32px] rounded-full font-bold tracking-[0.1em] text-[12px] transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105">立即諮詢</a>
+</nav>
+</div>
+<!-- /component: GlobalNavigation (48ab5cce-364d-44cc-951e-6fd574221f5a) -->
+
+    <!-- 2. Hero Section -->
+    <main class="flex-1" style="view-transition-name: main-content">
+    <section class="min-h-screen pt-32 pb-20 px-12 flex flex-col lg:flex-row items-center gap-16">
+      <div class="flex-1">
+        <h1 class="hero-text font-black reveal-up active">
+          找到符合你需求<br>
+          <span class="italic font-light text-neutral-500">和預算的保險</span>
+        </h1>
+        <div class="mt-10 max-w-xl reveal-up active" style="transition-delay: 0.2s">
+          
+          <div class="flex flex-wrap gap-4 mb-8">
+            <button class="finfo-filter-pill active">快速篩選</button>
+            <button class="finfo-filter-pill">深度詳情</button>
+            <button class="finfo-filter-pill">快速對比</button>
+          </div>
+          <a href="https://draft-11c2daca-ab5e-4475-830b-2b8c477af5db.preview.superdesign.dev" id="explore-systems-link" class="inline-flex items-center gap-4 border-b border-neutral-300 pb-2 utility-label text-neutral-800 group">
+            開始您的保險診斷 <span class="triangle-pointer group-hover:translate-x-2 luxury-ease"></span>
+          </a>
+        </div>
+      </div>
+      <div class="flex-1 relative reveal-up active group" style="transition-delay: 0.4s">
+        <div class="rounded-[24px] overflow-hidden aspect-[16/10] bg-neutral-200 shadow-xl">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1200" alt="醫療保障示意圖" class="w-full h-full object-cover grayscale-reveal">
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Service Grid (Simplified) -->
+    <section class="bg-[#ede4dc] py-32 px-12">
+      <div class="mb-24 reveal-up">
+        <h2 class="text-6xl font-black uppercase tracking-tighter">保險類別導覽</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 border-t border-neutral-300 reveal-up">
+        <div class="p-12 border-r border-b border-neutral-300 hover:bg-[#2a2a2a] hover:text-[#f5ede6] luxury-ease group">
+          <iconify-icon icon="lucide:stethoscope" class="text-4xl text-neutral-800 group-hover:text-white mb-8 luxury-ease"></iconify-icon>
+          <h3 class="text-xl font-bold uppercase mb-4">醫療保險</h3>
+          <p class="text-neutral-500 group-hover:text-white/80 text-sm leading-relaxed luxury-ease">涵蓋實支實付、住院日額與精密醫療支出，為您的健康建立全方位防線。</p>
+        </div>
+        <div class="p-12 border-r border-b border-neutral-300 hover:bg-[#2a2a2a] hover:text-[#f5ede6] luxury-ease group">
+          <iconify-icon icon="lucide:car" class="text-4xl text-neutral-800 group-hover:text-white mb-8 luxury-ease"></iconify-icon>
+          <h3 class="text-xl font-bold uppercase mb-4">車險保險</h3>
+          <p class="text-neutral-500 group-hover:text-white/80 text-sm leading-relaxed luxury-ease">包含強制險、第三人責任險與超額責任，讓每一次駕駛都伴隨極致安心。</p>
+        </div>
+        <div class="p-12 border-b border-neutral-300 hover:bg-[#2a2a2a] hover:text-[#f5ede6] luxury-ease group">
+          <iconify-icon icon="lucide:user-check" class="text-4xl text-neutral-800 group-hover:text-white mb-8 luxury-ease"></iconify-icon>
+          <h3 class="text-xl font-bold uppercase mb-4">壽險保險</h3>
+          <p class="text-neutral-500 group-hover:text-white/80 text-sm leading-relaxed luxury-ease">針對家庭責任與財富傳承設計，確保親人的未來始終受到嚴密守護。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Comparison Table (Staggered Grid) -->
+    <section class="py-32 px-12 bg-[#f5ede6]">
+      <div class="mb-20 reveal-up">
+        <span class="utility-label text-neutral-500">數據分析</span>
+        <h2 class="text-5xl font-black uppercase tracking-tighter mt-4">精選方案比價</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 staggered-grid mb-40 reveal-up">
+        <div class="portfolio-item group">
+          <div class="relative aspect-[16/9] overflow-hidden rounded-2xl bg-neutral-200">
+            <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale-reveal">
+            <div class="portfolio-overlay absolute inset-0 bg-black/10 flex items-center justify-center">
+              <div class="w-24 h-24 bg-white/90 backdrop-blur rounded-full flex items-center justify-center">
+                <span class="text-[8px] uppercase tracking-widest text-neutral-900">查看詳情</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8">
+            <span class="utility-label text-neutral-500">醫療保險方案</span>
+            <h3 class="text-3xl font-black uppercase tracking-tighter mt-2">無限安康旗艦系列</h3>
+            <div class="flex gap-4 mt-4 text-neutral-400 utility-label">
+              <span>實支實付</span>
+              <span>•</span>
+              <span>住院補貼</span>
+              <span>•</span>
+              <span>手術保障</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-item group">
+          <div class="relative aspect-[16/9] overflow-hidden rounded-2xl bg-neutral-200">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale-reveal">
+            <div class="portfolio-overlay absolute inset-0 bg-black/10 flex items-center justify-center">
+              <div class="w-24 h-24 bg-white/90 backdrop-blur rounded-full flex items-center justify-center">
+                <span class="text-[8px] uppercase tracking-widest text-neutral-900">查看詳情</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8">
+            <span class="utility-label text-neutral-500">意外保險方案</span>
+            <h3 class="text-3xl font-black uppercase tracking-tighter mt-2">菁英全守護保障</h3>
+            <div class="flex gap-4 mt-4 text-neutral-400 utility-label">
+              <span>重大傷病</span>
+              <span>•</span>
+              <span>骨折險</span>
+              <span>•</span>
+              <span>意外身故</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Recommendations -->
+    <section class="bg-[#ede4dc] text-[#2a2a2a] py-40 px-12">
+      <div class="max-w-7xl mx-auto">
+         <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 staggered-grid reveal-up">
+            <div class="p-16 bg-[#f5ede6] rounded-3xl border border-neutral-200 hover:bg-[#2a2a2a] hover:text-[#f5ede6] luxury-ease group">
+               <span class="utility-label opacity-40 group-hover:opacity-100">新手保險組合</span>
+               <div class="aspect-video mb-10 overflow-hidden rounded-2xl bg-neutral-100">
+                 <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale-reveal">
+               </div>
+               <h3 class="text-4xl font-black uppercase tracking-tighter mt-6 mb-8">核心需求小資包</h3>
+               <p class="text-lg font-light leading-relaxed mb-12 opacity-70 group-hover:opacity-100">以最精簡的成本，建立最扎實的防護網。適合職場新秀的第一份保障。</p>
+               <div class="flex items-center justify-between">
+                  <span class="text-2xl font-bold">$880 <span class="text-xs opacity-50 uppercase">月繳</span></span>
+                  <a href="#" id="rec-detail-1-link" class="w-12 h-12 rounded-full border border-current flex items-center justify-center group-hover:bg-[#f5ede6] group-hover:text-[#2a2a2a]">
+                    <span class="triangle-pointer"></span>
+                  </a>
+               </div>
+            </div>
+            <div class="p-16 bg-[#f5ede6] rounded-3xl border border-neutral-200 hover:bg-[#2a2a2a] hover:text-[#f5ede6] luxury-ease group">
+               <span class="utility-label opacity-40 group-hover:opacity-100">家庭責任系列</span>
+               <div class="aspect-video mb-10 overflow-hidden rounded-2xl bg-neutral-100">
+                 <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale-reveal">
+               </div>
+               <h3 class="text-4xl font-black uppercase tracking-tighter mt-6 mb-8">資產傳承防禦盾</h3>
+               <p class="text-lg font-light leading-relaxed mb-12 opacity-70 group-hover:opacity-100">守護的不只是您，更是您的下一代。包含高額壽險與責任保障。</p>
+               <div class="flex items-center justify-between">
+                  <span class="text-2xl font-bold">$2,800 <span class="text-xs opacity-50 uppercase">月繳</span></span>
+                  <a href="#" id="rec-detail-2-link" class="w-12 h-12 rounded-full border border-current flex items-center justify-center group-hover:bg-[#f5ede6] group-hover:text-[#2a2a2a]">
+                    <span class="triangle-pointer"></span>
+                  </a>
+               </div>
+            </div>
+         </div>
+      </div>
+    </section>
+
+    <!-- 6. Floating AI Assistant (Moved to right-most position) -->
+    <!-- component: FloatingAIAssistant (418b0cda-cd30-411c-aa3f-883568d6de64) -->
+<div v-scope="{ ...{&quot;isChatOpen&quot;:false}, $emit() {} }" style="view-transition-name: floating-ai">
+<div class="fixed bottom-12 right-12 z-50 flex flex-col gap-6 items-end">
+  <!-- AI Chat Window -->
+  <div 
+    class="chat-window w-80 h-96 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+    :class="{ 'active': isChatOpen }"
+  >
+    <div class="p-4 bg-[#2a2a2a] text-[#f5ede6] flex justify-between items-center">
+      <span class="font-bold text-sm uppercase tracking-widest">AI 比價助手</span>
+      <button @click="$emit('toggle', { state: false })">
+        <iconify-icon icon="lucide:x"></iconify-icon>
+      </button>
+    </div>
+    <div class="flex-1 p-4 bg-slate-50 text-slate-900 text-sm overflow-y-auto">
+      <div class="bg-neutral-100 p-3 rounded-xl border border-neutral-200 mb-4">
+        我是保險比價AI助手，可以幫助你找到最適合的保險方案。請問你想要查詢哪種保險？
+      </div>
+    </div>
+    <div class="p-3 border-t border-slate-100 bg-white flex gap-2">
+      <input 
+        type="text" 
+        placeholder="輸入問題..." 
+        class="flex-1 px-3 py-2 bg-slate-100 rounded-lg outline-none text-slate-800 text-xs"
+      >
+      <button 
+        @click="$emit('submit')"
+        class="p-2 bg-[#2a2a2a] text-[#f5ede6] rounded-lg"
+      >
+        <iconify-icon icon="lucide:send"></iconify-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Toggle Button -->
+  <div class="floating-badge">
+    <button 
+      @click="$emit('toggle', { state: !isChatOpen })" 
+      class="w-24 h-24 bg-[#2a2a2a] rounded-full flex flex-col items-center justify-center text-[#f5ede6] shadow-2xl hover:scale-110 luxury-ease"
+    >
+      <iconify-icon icon="lucide:bot" class="text-2xl"></iconify-icon>
+      <span class="text-[6px] uppercase tracking-[0.2em] font-black mt-1">AI 助手</span>
+    </button>
+  </div>
+</div>
+</div>
+<!-- /component: FloatingAIAssistant (418b0cda-cd30-411c-aa3f-883568d6de64) -->
+    </main>
+
+    <!-- 7. Footer -->
+    <!-- component: GlobalFooter (475dd3f9-27a0-4c7e-94a9-a29ff5cd5bdd) -->
+<div v-scope="{ ...{&quot;healthHref&quot;:&quot;https://draft-419b2c2d-7269-4077-8196-d114c01a7c90.preview.superdesign.dev&quot;,&quot;autoHref&quot;:&quot;#auto&quot;,&quot;lifeHref&quot;:&quot;#life&quot;,&quot;faqHref&quot;:&quot;#faq&quot;,&quot;claimHref&quot;:&quot;#claims&quot;,&quot;memberHref&quot;:&quot;#member&quot;,&quot;storyHref&quot;:&quot;#story&quot;,&quot;contactHref&quot;:&quot;#contact&quot;,&quot;privacyHref&quot;:&quot;#privacy&quot;,&quot;termsHref&quot;:&quot;#terms&quot;}, $emit() {} }">
+<footer class="bg-[#ede4dc] pt-32 pb-12 px-12 border-t border-neutral-200">
+  <div class="grid grid-cols-12 gap-20 mb-32">
+    <div class="col-span-12 lg:col-span-5">
+       <h4 class="text-3xl font-black uppercase tracking-tighter mb-10">NTNU INSUREWISE</h4>
+       <p class="text-neutral-500 font-light leading-relaxed max-w-md">
+         將幾何精密標準應用於資產守護，為個人與家庭的安全定義全新格局。
+       </p>
+    </div>
+    <div class="col-span-12 lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-12">
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">方案類別</h5>
+          <ul class="space-y-4">
+            <li><a :href="healthHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">醫療保障體系</a></li>
+            <li><a :href="autoHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">菁英車險系統</a></li>
+            <li><a :href="lifeHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">壽險傳承方案</a></li>
+          </ul>
+       </div>
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">客戶服務</h5>
+          <ul class="space-y-4">
+            <li><a :href="faqHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">常見問題庫</a></li>
+            <li><a :href="claimHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">理賠引導</a></li>
+            <li><a :href="memberHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">會員中心</a></li>
+          </ul>
+       </div>
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">關於我們</h5>
+          <ul class="space-y-4">
+            <li><a :href="storyHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">品牌故事</a></li>
+            <li><a :href="contactHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">聯絡窗口</a></li>
+          </ul>
+       </div>
+    </div>
+  </div>
+  <div class="pt-12 border-t border-neutral-200 flex justify-between items-center">
+    <span class="text-[9px] uppercase tracking-widest text-neutral-400">© 2024 NTNU INSUREWISE. 精確、卓越、守護。</span>
+    <div class="flex gap-8 text-[9px] uppercase tracking-widest text-neutral-400">
+       <a :href="privacyHref" class="hover:text-neutral-900 transition-colors">隱私條款</a>
+       <a :href="termsHref" class="hover:text-neutral-900 transition-colors">服務條約</a>
+    </div>
+  </div>
+</footer>
+</div>
+<!-- /component: GlobalFooter (475dd3f9-27a0-4c7e-94a9-a29ff5cd5bdd) -->
+  </div>
+
+  <script>
+    const observerOptions = {
+      threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+```
+
+---
+
+Page: 保險選擇 | NTNU INSUREWISE
+
+```html
+<!DOCTYPE html><html lang="zh-TW"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>保險選擇 | NTNU INSUREWISE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    
+    body {
+      font-family: 'League Spartan', sans-serif;
+      background-color: #f5ede6;
+      color: #2a2a2a;
+      margin: 0;
+    }
+
+    .luxury-ease {
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-text {
+      font-size: 5vw;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .grayscale-reveal {
+      filter: grayscale(100%);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .group:hover .grayscale-reveal {
+      filter: grayscale(0%);
+      transform: scale(1.05);
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-up.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .utility-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+    }
+
+    .finfo-filter-pill {
+      padding: 10px 28px;
+      border: 1px solid rgba(42, 42, 42, 0.1);
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .finfo-filter-pill:hover, .finfo-filter-pill.active {
+      background-color: #2a2a2a;
+      color: #f5ede6;
+    }
+
+    .selection-card {
+      background: #fdfaf7;
+      border: 1px solid rgba(42, 42, 42, 0.05);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .selection-card:hover {
+      background: #2a2a2a;
+      color: #f5ede6;
+      transform: translateY(-8px);
+      border-color: #2a2a2a;
+    }
+
+    .selection-card:hover .text-neutral-500 {
+      color: rgba(245, 237, 230, 0.6);
+    }
+
+    .selection-card:hover iconify-icon {
+      color: #f5ede6;
+    }
+
+    .selection-card.selected {
+      outline: 2px solid #2a2a2a;
+      outline-offset: 4px;
+    }
+
+    .triangle-pointer {
+      width: 0; height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid currentColor;
+    }
+
+    .breadcrumb-item:not(:last-child)::after {
+      content: '>';
+      margin: 0 12px;
+      font-size: 10px;
+      opacity: 0.3;
+    }
+  </style>
+  <style>sd-component { display: block; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/petite-vue@0.4.1/dist/petite-vue.iife.js" defer init></script>
+</head>
+<body>
+  <div class="min-h-screen flex flex-col" data-sd-id="1">
+    <!-- 1. Navigation -->
+    <!-- component: GlobalNavigation (48ab5cce-364d-44cc-951e-6fd574221f5a) -->
+<div v-scope="{ ...{&quot;activeItem&quot;:&quot;home&quot;,&quot;homeHref&quot;:&quot;#&quot;,&quot;compareHref&quot;:&quot;#compare&quot;,&quot;servicesHref&quot;:&quot;#services&quot;,&quot;aboutHref&quot;:&quot;#about&quot;,&quot;knowledgeHref&quot;:&quot;#knowledge&quot;,&quot;ctaHref&quot;:&quot;#consultation&quot;}, $emit() {} }">
+<nav class="fixed top-0 left-0 w-full h-[80px] z-50 bg-[#f5ede6]/90 backdrop-blur-xl border-b border-[#2a2a2a]/5 flex items-center px-12 justify-between">
+  <a :href="homeHref" id="nav-home-link" class="text-xl font-black tracking-tighter uppercase" :class="{ 'text-neutral-500': activeItem === 'home' }">NTNU INSUREWISE</a>
+  <div class="hidden lg:flex items-center gap-12">
+    <a :href="compareHref" id="nav-compare-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'compare' }">保險比價系統</a>
+    <a :href="servicesHref" id="nav-services-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'services' }">專業保障服務</a>
+    <a :href="aboutHref" id="nav-about-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'about' }">關於我們</a>
+    <a :href="knowledgeHref" id="nav-knowledge-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'knowledge' }">保險知識庫</a>
+  </div>
+  <a :href="ctaHref" id="cta-signup-btn" class="bg-[#2a2a2a] text-[#f5ede6] py-[12px] px-[32px] rounded-full font-bold tracking-[0.1em] text-[12px] transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105">立即諮詢</a>
+</nav>
+</div>
+<!-- /component: GlobalNavigation (48ab5cce-364d-44cc-951e-6fd574221f5a) -->
+
+    <main class="flex-1 pt-24" data-sd-id="2">
+      <!-- 2. Breadcrumbs & Header -->
+      <div class="px-12 py-8 reveal-up active" data-sd-id="3">
+        <nav class="flex items-center text-[10px] font-black tracking-[0.2em] uppercase text-neutral-400 mb-12" data-sd-id="4">
+          <a href="https://draft-9dca8d46-3b0e-4de7-ba5c-db661553a402.preview.superdesign.dev" class="breadcrumb-item hover:text-neutral-900 transition-colors" data-sd-id="5">首頁</a>
+          <span class="breadcrumb-item text-neutral-900" data-sd-id="6">保險選擇</span>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row justify-between items-end gap-8 mb-16" data-sd-id="7">
+          <div class="max-w-4xl" data-sd-id="8">
+            <h1 class="hero-text font-black uppercase" data-sd-id="9">
+              找到符合你需求<br>
+              <span class="italic font-light text-neutral-500" data-sd-id="10">和預算的保險</span>
+            </h1>
+          </div>
+          <div class="flex flex-wrap gap-3" data-sd-id="11">
+            <button class="finfo-filter-pill active" data-sd-id="12">快速篩選</button>
+            <button class="finfo-filter-pill" data-sd-id="13">深度詳情</button>
+            <button class="finfo-filter-pill" data-sd-id="14">快速對比</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Selection Grid -->
+      <section class="px-12 pb-32" data-sd-id="15">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-sd-id="16">
+          
+          <!-- Health Insurance Card -->
+          <div class="selection-card group p-12 rounded-[32px] luxury-ease" data-sd-id="17">
+            <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-200 mb-10" data-sd-id="18">
+              <img src="https://images.unsplash.com/photo-1505751172107-573967a4dd2a?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="醫療保障" class="w-full h-full object-cover grayscale-reveal" data-sd-id="19">
+            </div>
+            <div class="flex justify-between items-start mb-6" data-sd-id="20">
+              <div data-sd-id="21">
+                <span class="utility-label text-neutral-400 mb-2 block" data-sd-id="22">醫療與健康</span>
+                <h2 class="text-4xl font-black uppercase tracking-tighter" data-sd-id="23">醫療保險</h2>
+              </div>
+              <iconify-icon icon="lucide:stethoscope" class="text-3xl text-neutral-800 luxury-ease"></iconify-icon>
+            </div>
+            <p class="text-sm font-light leading-relaxed mb-8 opacity-70 group-hover:opacity-100" data-sd-id="24">
+              提供實支實付、住院日額及癌症與傷病防護，為您的生命品質提供最堅實的後盾。
+            </p>
+            <ul class="space-y-4 mb-12" data-sd-id="25">
+              <li class="flex items-center gap-3 text-[11px] font-bold tracking-widest uppercase" data-sd-id="26">
+                <iconify-icon icon="lucide:check" class="text-lg"></iconify-icon>
+                實支實付住院醫療
+              </li>
+              <li class="flex items-center gap-3 text-[11px] font-bold tracking-widest uppercase" data-sd-id="27">
+                <iconify-icon icon="lucide:check" class="text-lg"></iconify-icon>
+                癌症與重大傷病保障
+              </li>
+              <li class="flex items-center gap-3 text-[11px] font-bold tracking-widest uppercase" data-sd-id="28">
+                <iconify-icon icon="lucide:check" class="text-lg"></iconify-icon>
+                海外突發疾病醫療
+              </li>
+            </ul>
+            <a href="https://draft-419b2c2d-7269-4077-8196-d114c01a7c90.preview.superdesign.dev" id="select-health-link" class="w-full py-5 rounded-full border border-current flex items-center justify-center gap-3 text-xs font-black uppercase tracking-[0.2em] hover:bg-[#f5ede6] hover:text-[#2a2a2a] transition-all" data-sd-id="29">
+              選擇此類別 <span class="triangle-pointer" data-sd-id="30"></span>
+            </a>
+          </div>
+
+          <!-- Auto Insurance Card -->
+          <div class="selection-card group p-12 rounded-[32px] luxury-ease" data-sd-id="31">
+            <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-200 mb-10" data-sd-id="32">
+              <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="車險保障" class="w-full h-full object-cover grayscale-reveal" data-sd-id="33">
+            </div>
+            <div class="flex justify-between items-start mb-6" data-sd-id="34">
+              <div data-sd-id="35">
+                <span class="utility-label text-neutral-400 mb-2 block" data-sd-id="36">交通與意外</span>
+                <h2 class="text-4xl font-black uppercase tracking-tighter" data-sd-id="37">車險保險</h2>
+              </div>
+              <iconify-icon icon="lucide:car" class="text-3xl text-neutral-800 luxury-ease"></iconify-icon>
+            </div>
+            <p class="text-sm font-light leading-relaxed mb-8 opacity-70 group-hover:opacity-100" data-sd-id="38">
+              包含強制險、第三人責任險及車體損失，確保您的每一次駕駛都獲得全方位的法律與財務守護。
+            </p>
+            <ul class="space-y-4 mb-12" data-sd-id="39">
+              <li class="flex items-center gap-3 text-[11px] font-bold tracking-widest uppercase" data-sd-id="40">
+                <iconify-icon icon="lucide:check" class="text-lg"></iconify-icon>
+                第三人責任險(體傷/財損)
+              </li>
+              <li class="flex items-center gap-3 text-[11px] font-bold tracking-widest uppercase" data-sd-id="41">
+                <iconify-icon icon="lucide:check" class="text-lg"></iconify-icon>
+                超額責任險(國道/市區)
+              </li>
+              <li class="flex items-center gap-3 text-[11px] font-bold tracking-widest uppercase" data-sd-id="42">
+                <iconify-icon icon="lucide:check" class="text-lg"></iconify-icon>
+                甲乙丙式車體損失險
+              </li>
+            </ul>
+            <a href="https://draft-419b2c2d-7269-4077-8196-d114c01a7c90.preview.superdesign.dev" id="select-auto-link" class="w-full py-5 rounded-full border border-current flex items-center justify-center gap-3 text-xs font-black uppercase tracking-[0.2em] hover:bg-[#f5ede6] hover:text-[#2a2a2a] transition-all" data-sd-id="43">
+              選擇此類別 <span class="triangle-pointer" data-sd-id="44"></span>
+            </a>
+          </div>
+
+          <!-- Life Insurance Card -->
+          <div class="selection-card group p-12 rounded-[32px] luxury-ease" data-sd-id="45">
+            <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-200 mb-10" data-sd-id="46">
+              <img src="https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="壽險保障" class="w-full h-full object-cover grayscale-reveal" data-sd-id="47">
+            </div>
+            <div class="flex justify-between items-start mb-6" data-sd-id="48">
+              <div data-sd-id="49">
+                <span class="utility-label text-neutral-400 mb-2 block" data-sd-id="50">責任與傳承</span>
+                <h2 class="text-4xl font-black uppercase tracking-tighter" data-sd-id="51">壽險保險</h2>
+              </div>
+              <iconify-icon icon="lucide:user-check" class="text-3xl text-neutral-800 luxury-ease"></iconify-icon>
+            </div>
+            <p class="text-sm font-light leading-relaxed mb-8 opacity-70 group-hover:opacity-100" data-sd-id="52">
+              守護親人的未來。不論是家庭支出保障還是資產傳承規劃，我們提供最穩定的承諾與安排。
+            </p>
+            <ul class="space-y-4 mb-12" data-sd-id="53">
+              <li class="flex items-center gap-3 text-[11px] font-bold tracking-widest uppercase" data-sd-id="54">
+                <iconify-icon icon="lucide:check" class="text-lg"></iconify-icon>
+                定期/終身壽險規劃
+              </li>
+              <li class="flex items-center gap-3 text-[11px] font-bold tracking-widest uppercase" data-sd-id="55">
+                <iconify-icon icon="lucide:check" class="text-lg"></iconify-icon>
+                資產傳承與稅務規劃
+              </li>
+              <li class="flex items-center gap-3 text-[11px] font-bold tracking-widest uppercase" data-sd-id="56">
+                <iconify-icon icon="lucide:check" class="text-lg"></iconify-icon>
+                失能扶助金分期給付
+              </li>
+            </ul>
+            <a href="https://draft-419b2c2d-7269-4077-8196-d114c01a7c90.preview.superdesign.dev" id="select-life-link" class="w-full py-5 rounded-full border border-current flex items-center justify-center gap-3 text-xs font-black uppercase tracking-[0.2em] hover:bg-[#f5ede6] hover:text-[#2a2a2a] transition-all" data-sd-id="57">
+              選擇此類別 <span class="triangle-pointer" data-sd-id="58"></span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. Quick Comparison Highlight -->
+      <section class="bg-[#ede4dc] py-32 px-12" data-sd-id="59">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-20" data-sd-id="60">
+          <div class="flex-1 reveal-up active" data-sd-id="61">
+            <span class="utility-label text-neutral-500 mb-4 block" data-sd-id="62">專屬服務</span>
+            <h3 class="text-5xl font-black uppercase tracking-tighter mb-8" data-sd-id="63">不確定該選哪種？</h3>
+            <p class="text-lg font-light leading-relaxed mb-10 text-neutral-600" data-sd-id="64">
+              我們的 AI 比價引擎可以根據您的家庭現況、資產規模與風險承受度，提供最精確的保險配置建議。只需三分鐘，即可獲得專屬診斷報告。
+            </p>
+            <a href="#consultation" id="diagnostic-btn" class="btn-luxury inline-flex items-center gap-4 hover:scale-105 luxury-ease" data-sd-id="65">
+              開始 AI 智能診斷 <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+            </a>
+          </div>
+          <div class="flex-1 rounded-[40px] overflow-hidden shadow-2xl reveal-up active group" style="transition-delay: 0.2s" data-sd-id="66">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;q=80&amp;w=1200" class="w-full h-full object-cover grayscale-reveal" alt="數據分析" data-sd-id="67">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. Floating AI Assistant -->
+    <!-- component: FloatingAIAssistant (418b0cda-cd30-411c-aa3f-883568d6de64) -->
+<div v-scope="{ ...{&quot;isChatOpen&quot;:false}, $emit() {} }">
+<div class="fixed bottom-12 right-12 z-50 flex flex-col gap-6 items-end">
+  <!-- AI Chat Window -->
+  <div 
+    class="chat-window w-80 h-96 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+    :class="{ 'active': isChatOpen }"
+  >
+    <div class="p-4 bg-[#2a2a2a] text-[#f5ede6] flex justify-between items-center">
+      <span class="font-bold text-sm uppercase tracking-widest">AI 比價助手</span>
+      <button @click="$emit('toggle', { state: false })">
+        <iconify-icon icon="lucide:x"></iconify-icon>
+      </button>
+    </div>
+    <div class="flex-1 p-4 bg-slate-50 text-slate-900 text-sm overflow-y-auto">
+      <div class="bg-neutral-100 p-3 rounded-xl border border-neutral-200 mb-4">
+        我是保險比價AI助手，可以幫助你找到最適合的保險方案。請問你想要查詢哪種保險？
+      </div>
+    </div>
+    <div class="p-3 border-t border-slate-100 bg-white flex gap-2">
+      <input 
+        type="text" 
+        placeholder="輸入問題..." 
+        class="flex-1 px-3 py-2 bg-slate-100 rounded-lg outline-none text-slate-800 text-xs"
+      >
+      <button 
+        @click="$emit('submit')"
+        class="p-2 bg-[#2a2a2a] text-[#f5ede6] rounded-lg"
+      >
+        <iconify-icon icon="lucide:send"></iconify-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Toggle Button -->
+  <div class="floating-badge">
+    <button 
+      @click="$emit('toggle', { state: !isChatOpen })" 
+      class="w-24 h-24 bg-[#2a2a2a] rounded-full flex flex-col items-center justify-center text-[#f5ede6] shadow-2xl hover:scale-110 luxury-ease"
+    >
+      <iconify-icon icon="lucide:bot" class="text-2xl"></iconify-icon>
+      <span class="text-[6px] uppercase tracking-[0.2em] font-black mt-1">AI 助手</span>
+    </button>
+  </div>
+</div>
+</div>
+<!-- /component: FloatingAIAssistant (418b0cda-cd30-411c-aa3f-883568d6de64) -->
+
+    <!-- 6. Global Footer -->
+    <!-- component: GlobalFooter (475dd3f9-27a0-4c7e-94a9-a29ff5cd5bdd) -->
+<div v-scope="{ ...{&quot;healthHref&quot;:&quot;#health&quot;,&quot;autoHref&quot;:&quot;#auto&quot;,&quot;lifeHref&quot;:&quot;#life&quot;,&quot;faqHref&quot;:&quot;#faq&quot;,&quot;claimHref&quot;:&quot;#claims&quot;,&quot;memberHref&quot;:&quot;#member&quot;,&quot;storyHref&quot;:&quot;#story&quot;,&quot;contactHref&quot;:&quot;#contact&quot;,&quot;privacyHref&quot;:&quot;#privacy&quot;,&quot;termsHref&quot;:&quot;#terms&quot;}, $emit() {} }">
+<footer class="bg-[#ede4dc] pt-32 pb-12 px-12 border-t border-neutral-200">
+  <div class="grid grid-cols-12 gap-20 mb-32">
+    <div class="col-span-12 lg:col-span-5">
+       <h4 class="text-3xl font-black uppercase tracking-tighter mb-10">NTNU INSUREWISE</h4>
+       <p class="text-neutral-500 font-light leading-relaxed max-w-md">
+         將幾何精密標準應用於資產守護，為個人與家庭的安全定義全新格局。
+       </p>
+    </div>
+    <div class="col-span-12 lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-12">
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">方案類別</h5>
+          <ul class="space-y-4">
+            <li><a :href="healthHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">醫療保障體系</a></li>
+            <li><a :href="autoHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">菁英車險系統</a></li>
+            <li><a :href="lifeHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">壽險傳承方案</a></li>
+          </ul>
+       </div>
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">客戶服務</h5>
+          <ul class="space-y-4">
+            <li><a :href="faqHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">常見問題庫</a></li>
+            <li><a :href="claimHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">理賠引導</a></li>
+            <li><a :href="memberHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">會員中心</a></li>
+          </ul>
+       </div>
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">關於我們</h5>
+          <ul class="space-y-4">
+            <li><a :href="storyHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">品牌故事</a></li>
+            <li><a :href="contactHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">聯絡窗口</a></li>
+          </ul>
+       </div>
+    </div>
+  </div>
+  <div class="pt-12 border-t border-neutral-200 flex justify-between items-center">
+    <span class="text-[9px] uppercase tracking-widest text-neutral-400">© 2024 NTNU INSUREWISE. 精確、卓越、守護。</span>
+    <div class="flex gap-8 text-[9px] uppercase tracking-widest text-neutral-400">
+       <a :href="privacyHref" class="hover:text-neutral-900 transition-colors">隱私條款</a>
+       <a :href="termsHref" class="hover:text-neutral-900 transition-colors">服務條約</a>
+    </div>
+  </div>
+</footer>
+</div>
+<!-- /component: GlobalFooter (475dd3f9-27a0-4c7e-94a9-a29ff5cd5bdd) -->
+  </div>
+
+  <script>
+    const observerOptions = {
+      threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+    // Selection Card visual feedback
+    document.querySelectorAll('.selection-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.selection-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+      });
+    });
+  </script>
+
+</body></html>
+```
+
+---
+
+Page: 方案比較 | NTNU INSUREWISE
+
+```html
+<!DOCTYPE html><html lang="zh-TW"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方案比較 | NTNU INSUREWISE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    
+    body {
+      font-family: 'League Spartan', sans-serif;
+      background-color: #f5ede6;
+      color: #2a2a2a;
+      margin: 0;
+    }
+
+    .luxury-ease {
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .grayscale-reveal {
+      filter: grayscale(100%);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .group:hover .grayscale-reveal,
+    .grayscale-reveal:hover {
+      filter: grayscale(0%);
+      transform: scale(1.05);
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-up.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .utility-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+    }
+
+    .btn-luxury {
+      background-color: #2a2a2a;
+      color: #f5ede6;
+      padding: 12px 32px;
+      border-radius: 9999px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glass-nav-sticky {
+      background: rgba(245, 237, 230, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(42, 42, 42, 0.05);
+    }
+
+    .finfo-filter-pill {
+      padding: 8px 24px;
+      border: 1px solid rgba(42, 42, 42, 0.1);
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      transition: all 0.3s ease;
+    }
+    .finfo-filter-pill:hover, .finfo-filter-pill.active {
+      background-color: #2a2a2a;
+      color: #f5ede6;
+    }
+
+    .compare-table-container {
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #2a2a2a #f5ede6;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .compare-table th, .compare-table td {
+      padding: 2rem 1.5rem;
+      border-bottom: 1px solid rgba(42, 42, 42, 0.05);
+      text-align: left;
+    }
+
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      background: #f5ede6;
+      z-index: 10;
+    }
+
+    .plan-card-highlight {
+      background: #ffffff;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+      border-radius: 24px 24px 0 0;
+    }
+
+    .plan-card-highlight-body {
+      background: #ffffff;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+    }
+
+    .check-icon { color: #10b981; }
+    .x-icon { color: #ef4444; opacity: 0.3; }
+  </style>
+  <style>sd-component { display: block; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/petite-vue@0.4.1/dist/petite-vue.iife.js" defer init></script>
+</head>
+<body>
+  <div class="min-h-screen flex flex-col" data-sd-id="1">
+    <!-- 1. Navigation -->
+    <!-- component: GlobalNavigation (48ab5cce-364d-44cc-951e-6fd574221f5a) -->
+<div v-scope="{ ...{&quot;activeItem&quot;:&quot;home&quot;,&quot;homeHref&quot;:&quot;#&quot;,&quot;compareHref&quot;:&quot;#compare&quot;,&quot;servicesHref&quot;:&quot;#services&quot;,&quot;aboutHref&quot;:&quot;#about&quot;,&quot;knowledgeHref&quot;:&quot;#knowledge&quot;,&quot;ctaHref&quot;:&quot;#consultation&quot;}, $emit() {} }">
+<nav class="fixed top-0 left-0 w-full h-[80px] z-50 bg-[#f5ede6]/90 backdrop-blur-xl border-b border-[#2a2a2a]/5 flex items-center px-12 justify-between">
+  <a :href="homeHref" id="nav-home-link" class="text-xl font-black tracking-tighter uppercase" :class="{ 'text-neutral-500': activeItem === 'home' }">NTNU INSUREWISE</a>
+  <div class="hidden lg:flex items-center gap-12">
+    <a :href="compareHref" id="nav-compare-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'compare' }">保險比價系統</a>
+    <a :href="servicesHref" id="nav-services-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'services' }">專業保障服務</a>
+    <a :href="aboutHref" id="nav-about-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'about' }">關於我們</a>
+    <a :href="knowledgeHref" id="nav-knowledge-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'knowledge' }">保險知識庫</a>
+  </div>
+  <a :href="ctaHref" id="cta-signup-btn" class="bg-[#2a2a2a] text-[#f5ede6] py-[12px] px-[32px] rounded-full font-bold tracking-[0.1em] text-[12px] transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105">立即諮詢</a>
+</nav>
+</div>
+<!-- /component: GlobalNavigation (48ab5cce-364d-44cc-951e-6fd574221f5a) -->
+
+    <!-- 2. Hero Section -->
+    <section class="pt-40 pb-20 px-12" data-sd-id="2">
+      <div class="max-w-7xl mx-auto" data-sd-id="3">
+        <span class="utility-label text-neutral-500 reveal-up active" data-sd-id="4">智能比價引擎</span>
+        <h1 class="text-7xl font-black uppercase tracking-tighter mt-6 mb-8 reveal-up active" style="transition-delay: 0.1s" data-sd-id="5">
+          比較<span class="italic font-light text-neutral-400" data-sd-id="6">保險方案</span>
+        </h1>
+        <p class="text-xl text-neutral-500 font-light max-w-2xl leading-relaxed reveal-up active" style="transition-delay: 0.2s" data-sd-id="7">
+          我們為您整理了市場上最頂尖的保障組合。透過橫向對比，您可以直觀地看到各項保障額度、除外責任與附加價值，從而做出最理性的決策。
+        </p>
+        
+        <div class="flex flex-wrap gap-4 mt-12 reveal-up active" style="transition-delay: 0.3s" data-sd-id="8">
+          <button class="finfo-filter-pill active" data-sd-id="9">全部方案</button>
+          <button class="finfo-filter-pill" data-sd-id="10">醫療優先</button>
+          <button class="finfo-filter-pill" data-sd-id="11">意外強化</button>
+          <button class="finfo-filter-pill" data-sd-id="12">壽險傳承</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Comparison Table -->
+    <section class="pb-40 px-12" data-sd-id="13">
+      <div class="max-w-7xl mx-auto" data-sd-id="14">
+        <div class="compare-table-container reveal-up active" style="transition-delay: 0.4s" data-sd-id="15">
+          <table class="compare-table" data-sd-id="16">
+            <thead data-sd-id="17">
+              <tr data-sd-id="18">
+                <th class="sticky-col w-64" data-sd-id="19">
+                  <span class="utility-label text-neutral-400" data-sd-id="20">比較維度</span>
+                </th>
+                <th class="w-80 group" data-sd-id="21">
+                  <div class="mb-6 rounded-2xl overflow-hidden aspect-video bg-neutral-200" data-sd-id="22">
+                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&amp;fit=crop&amp;q=80&amp;w=800" class="w-full h-full object-cover grayscale-reveal" data-sd-id="23">
+                  </div>
+                  <h3 class="text-2xl font-black uppercase tracking-tighter" data-sd-id="24">無限安康旗艦版</h3>
+                  <p class="text-xs text-neutral-400 mt-2 uppercase tracking-widest" data-sd-id="25">醫療實支實付</p>
+                </th>
+                <th class="w-80 plan-card-highlight group" data-sd-id="26">
+                  <div class="mb-6 rounded-2xl overflow-hidden aspect-video bg-neutral-200" data-sd-id="27">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&amp;fit=crop&amp;q=80&amp;w=800" class="w-full h-full object-cover grayscale-reveal" data-sd-id="28">
+                  </div>
+                  <div class="inline-block px-3 py-1 bg-neutral-900 text-white text-[8px] font-black tracking-widest uppercase rounded-full mb-4" data-sd-id="29">熱門推薦</div>
+                  <h3 class="text-2xl font-black uppercase tracking-tighter" data-sd-id="30">菁英全守護保障</h3>
+                  <p class="text-xs text-neutral-400 mt-2 uppercase tracking-widest" data-sd-id="31">意外與重大傷病</p>
+                </th>
+                <th class="w-80 group" data-sd-id="32">
+                  <div class="mb-6 rounded-2xl overflow-hidden aspect-video bg-neutral-200" data-sd-id="33">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;q=80&amp;w=800" class="w-full h-full object-cover grayscale-reveal" data-sd-id="34">
+                  </div>
+                  <h3 class="text-2xl font-black uppercase tracking-tighter" data-sd-id="35">資產傳承防禦盾</h3>
+                  <p class="text-xs text-neutral-400 mt-2 uppercase tracking-widest" data-sd-id="36">終身壽險系統</p>
+                </th>
+                <th class="w-80 group" data-sd-id="37">
+                  <div class="mb-6 rounded-2xl overflow-hidden aspect-video bg-neutral-200" data-sd-id="38">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&amp;fit=crop&amp;q=80&amp;w=800" class="w-full h-full object-cover grayscale-reveal" data-sd-id="39">
+                  </div>
+                  <h3 class="text-2xl font-black uppercase tracking-tighter" data-sd-id="40">核心需求小資包</h3>
+                  <p class="text-xs text-neutral-400 mt-2 uppercase tracking-widest" data-sd-id="41">基礎醫療組合</p>
+                </th>
+              </tr>
+            </thead>
+            <tbody data-sd-id="42">
+              <!-- Row: Premium -->
+              <tr data-sd-id="43">
+                <td class="sticky-col font-bold uppercase tracking-widest text-[10px]" data-sd-id="44">預估月繳保費</td>
+                <td class="text-2xl font-black" data-sd-id="45">$1,250 <span class="text-[10px] text-neutral-400 font-light" data-sd-id="46">TWD</span></td>
+                <td class="plan-card-highlight-body text-2xl font-black text-neutral-900" data-sd-id="47">$1,880 <span class="text-[10px] text-neutral-400 font-light" data-sd-id="48">TWD</span></td>
+                <td class="text-2xl font-black" data-sd-id="49">$2,800 <span class="text-[10px] text-neutral-400 font-light" data-sd-id="50">TWD</span></td>
+                <td class="text-2xl font-black" data-sd-id="51">$880 <span class="text-[10px] text-neutral-400 font-light" data-sd-id="52">TWD</span></td>
+              </tr>
+              <!-- Row: Coverage -->
+              <tr data-sd-id="53">
+                <td class="sticky-col font-bold uppercase tracking-widest text-[10px]" data-sd-id="54">主要保障額度</td>
+                <td class="text-sm text-neutral-500" data-sd-id="55">實支實付 20萬<br>住院日額 3000/日</td>
+                <td class="plan-card-highlight-body text-sm text-neutral-900 font-medium" data-sd-id="56">意外身故 500萬<br>重大傷病 100萬</td>
+                <td class="text-sm text-neutral-500" data-sd-id="57">壽險保障 1000萬<br>失能扶助 5萬/月</td>
+                <td class="text-sm text-neutral-500" data-sd-id="58">實支實付 10萬<br>意外醫療 3萬</td>
+              </tr>
+              <!-- Feature: Medical -->
+              <tr data-sd-id="59">
+                <td class="sticky-col font-bold uppercase tracking-widest text-[10px]" data-sd-id="60">實支實付醫療</td>
+                <td data-sd-id="61"><iconify-icon icon="lucide:check" class="check-icon text-xl"></iconify-icon></td>
+                <td class="plan-card-highlight-body" data-sd-id="62"><iconify-icon icon="lucide:x" class="x-icon text-xl"></iconify-icon></td>
+                <td data-sd-id="63"><iconify-icon icon="lucide:x" class="x-icon text-xl"></iconify-icon></td>
+                <td data-sd-id="64"><iconify-icon icon="lucide:check" class="check-icon text-xl"></iconify-icon></td>
+              </tr>
+              <!-- Feature: Critical Illness -->
+              <tr data-sd-id="65">
+                <td class="sticky-col font-bold uppercase tracking-widest text-[10px]" data-sd-id="66">重大傷病保障</td>
+                <td data-sd-id="67"><iconify-icon icon="lucide:x" class="x-icon text-xl"></iconify-icon></td>
+                <td class="plan-card-highlight-body" data-sd-id="68"><iconify-icon icon="lucide:check" class="check-icon text-xl"></iconify-icon></td>
+                <td data-sd-id="69"><iconify-icon icon="lucide:check" class="check-icon text-xl"></iconify-icon></td>
+                <td data-sd-id="70"><iconify-icon icon="lucide:x" class="x-icon text-xl"></iconify-icon></td>
+              </tr>
+              <!-- Feature: Accident -->
+              <tr data-sd-id="71">
+                <td class="sticky-col font-bold uppercase tracking-widest text-[10px]" data-sd-id="72">意外身故/失能</td>
+                <td data-sd-id="73"><iconify-icon icon="lucide:check" class="check-icon text-xl"></iconify-icon></td>
+                <td class="plan-card-highlight-body" data-sd-id="74"><iconify-icon icon="lucide:check" class="check-icon text-xl"></iconify-icon></td>
+                <td data-sd-id="75"><iconify-icon icon="lucide:check" class="check-icon text-xl"></iconify-icon></td>
+                <td data-sd-id="76"><iconify-icon icon="lucide:check" class="check-icon text-xl"></iconify-icon></td>
+              </tr>
+              <!-- Row: Exclusions -->
+              <tr data-sd-id="77">
+                <td class="sticky-col font-bold uppercase tracking-widest text-[10px]" data-sd-id="78">主要除外責任</td>
+                <td class="text-xs text-neutral-400 leading-relaxed" data-sd-id="79">美容手術、既往症、牙科門診（部分除外）</td>
+                <td class="plan-card-highlight-body text-xs text-neutral-500 leading-relaxed" data-sd-id="80">極限運動意外、犯罪行為、非職業傷害限制</td>
+                <td class="text-xs text-neutral-400 leading-relaxed" data-sd-id="81">兩年內自殺、故意致死行為、戰爭風險</td>
+                <td class="text-xs text-neutral-400 leading-relaxed" data-sd-id="82">非健保身分就醫（折算）、既往症限制</td>
+              </tr>
+              <!-- Row: Actions -->
+              <tr data-sd-id="83">
+                <td class="sticky-col" data-sd-id="84"></td>
+                <td data-sd-id="85">
+                  <a href="https://draft-262c6f0f-1a9d-411f-a6a5-a665d290acbf.preview.superdesign.dev" id="select-plan-1-link" class="btn-luxury w-full hover:bg-neutral-800 transition-colors" data-sd-id="86">選擇方案</a>
+                </td>
+                <td class="plan-card-highlight-body rounded-b-24" data-sd-id="87">
+                  <a href="https://draft-262c6f0f-1a9d-411f-a6a5-a665d290acbf.preview.superdesign.dev" id="select-plan-2-link" class="btn-luxury w-full bg-blue-600 hover:bg-blue-700 text-white transition-colors shadow-lg" data-sd-id="88">選擇方案</a>
+                </td>
+                <td data-sd-id="89">
+                  <a href="https://draft-262c6f0f-1a9d-411f-a6a5-a665d290acbf.preview.superdesign.dev" id="select-plan-3-link" class="btn-luxury w-full hover:bg-neutral-800 transition-colors" data-sd-id="90">選擇方案</a>
+                </td>
+                <td data-sd-id="91">
+                  <a href="https://draft-262c6f0f-1a9d-411f-a6a5-a665d290acbf.preview.superdesign.dev" id="select-plan-4-link" class="btn-luxury w-full hover:bg-neutral-800 transition-colors" data-sd-id="92">選擇方案</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CTA Section -->
+    <section class="py-40 bg-[#ede4dc] text-center px-12" data-sd-id="93">
+      <div class="max-w-4xl mx-auto reveal-up" data-sd-id="94">
+        <h2 class="text-5xl font-black uppercase tracking-tighter mb-8" data-sd-id="95">還不確定哪種方案最適合？</h2>
+        <p class="text-xl text-neutral-600 font-light mb-12" data-sd-id="96">
+          我們的 AI 比價助手可以根據您的個人健康狀況、職業類別與家庭責任，為您計算出精確的風險缺口並推薦最適配的保障方案。
+        </p>
+        <div class="flex justify-center gap-6" data-sd-id="97">
+          <a href="https://draft-262c6f0f-1a9d-411f-a6a5-a665d290acbf.preview.superdesign.dev" id="cta-recommend-link" class="btn-luxury px-12 py-5 text-sm" data-sd-id="98">獲取專屬推薦</a>
+          <a href="#consultation" id="cta-human-link" class="inline-flex items-center gap-4 utility-label border-b border-neutral-400 pb-1" data-sd-id="99">預約真人顧問</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Floating AI Assistant -->
+    <!-- component: FloatingAIAssistant (418b0cda-cd30-411c-aa3f-883568d6de64) -->
+<div v-scope="{ ...{&quot;isChatOpen&quot;:false}, $emit() {} }">
+<div class="fixed bottom-12 right-12 z-50 flex flex-col gap-6 items-end">
+  <!-- AI Chat Window -->
+  <div 
+    class="chat-window w-80 h-96 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+    :class="{ 'active': isChatOpen }"
+  >
+    <div class="p-4 bg-[#2a2a2a] text-[#f5ede6] flex justify-between items-center">
+      <span class="font-bold text-sm uppercase tracking-widest">AI 比價助手</span>
+      <button @click="$emit('toggle', { state: false })">
+        <iconify-icon icon="lucide:x"></iconify-icon>
+      </button>
+    </div>
+    <div class="flex-1 p-4 bg-slate-50 text-slate-900 text-sm overflow-y-auto">
+      <div class="bg-neutral-100 p-3 rounded-xl border border-neutral-200 mb-4">
+        我是保險比價AI助手，可以幫助你找到最適合的保險方案。請問你想要查詢哪種保險？
+      </div>
+    </div>
+    <div class="p-3 border-t border-slate-100 bg-white flex gap-2">
+      <input 
+        type="text" 
+        placeholder="輸入問題..." 
+        class="flex-1 px-3 py-2 bg-slate-100 rounded-lg outline-none text-slate-800 text-xs"
+      >
+      <button 
+        @click="$emit('submit')"
+        class="p-2 bg-[#2a2a2a] text-[#f5ede6] rounded-lg"
+      >
+        <iconify-icon icon="lucide:send"></iconify-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Toggle Button -->
+  <div class="floating-badge">
+    <button 
+      @click="$emit('toggle', { state: !isChatOpen })" 
+      class="w-24 h-24 bg-[#2a2a2a] rounded-full flex flex-col items-center justify-center text-[#f5ede6] shadow-2xl hover:scale-110 luxury-ease"
+    >
+      <iconify-icon icon="lucide:bot" class="text-2xl"></iconify-icon>
+      <span class="text-[6px] uppercase tracking-[0.2em] font-black mt-1">AI 助手</span>
+    </button>
+  </div>
+</div>
+</div>
+<!-- /component: FloatingAIAssistant (418b0cda-cd30-411c-aa3f-883568d6de64) -->
+
+    <!-- 6. Footer -->
+    <!-- component: GlobalFooter (475dd3f9-27a0-4c7e-94a9-a29ff5cd5bdd) -->
+<div v-scope="{ ...{&quot;healthHref&quot;:&quot;#health&quot;,&quot;autoHref&quot;:&quot;#auto&quot;,&quot;lifeHref&quot;:&quot;#life&quot;,&quot;faqHref&quot;:&quot;#faq&quot;,&quot;claimHref&quot;:&quot;#claims&quot;,&quot;memberHref&quot;:&quot;#member&quot;,&quot;storyHref&quot;:&quot;#story&quot;,&quot;contactHref&quot;:&quot;#contact&quot;,&quot;privacyHref&quot;:&quot;#privacy&quot;,&quot;termsHref&quot;:&quot;#terms&quot;}, $emit() {} }">
+<footer class="bg-[#ede4dc] pt-32 pb-12 px-12 border-t border-neutral-200">
+  <div class="grid grid-cols-12 gap-20 mb-32">
+    <div class="col-span-12 lg:col-span-5">
+       <h4 class="text-3xl font-black uppercase tracking-tighter mb-10">NTNU INSUREWISE</h4>
+       <p class="text-neutral-500 font-light leading-relaxed max-w-md">
+         將幾何精密標準應用於資產守護，為個人與家庭的安全定義全新格局。
+       </p>
+    </div>
+    <div class="col-span-12 lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-12">
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">方案類別</h5>
+          <ul class="space-y-4">
+            <li><a :href="healthHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">醫療保障體系</a></li>
+            <li><a :href="autoHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">菁英車險系統</a></li>
+            <li><a :href="lifeHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">壽險傳承方案</a></li>
+          </ul>
+       </div>
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">客戶服務</h5>
+          <ul class="space-y-4">
+            <li><a :href="faqHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">常見問題庫</a></li>
+            <li><a :href="claimHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">理賠引導</a></li>
+            <li><a :href="memberHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">會員中心</a></li>
+          </ul>
+       </div>
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">關於我們</h5>
+          <ul class="space-y-4">
+            <li><a :href="storyHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">品牌故事</a></li>
+            <li><a :href="contactHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">聯絡窗口</a></li>
+          </ul>
+       </div>
+    </div>
+  </div>
+  <div class="pt-12 border-t border-neutral-200 flex justify-between items-center">
+    <span class="text-[9px] uppercase tracking-widest text-neutral-400">© 2024 NTNU INSUREWISE. 精確、卓越、守護。</span>
+    <div class="flex gap-8 text-[9px] uppercase tracking-widest text-neutral-400">
+       <a :href="privacyHref" class="hover:text-neutral-900 transition-colors">隱私條款</a>
+       <a :href="termsHref" class="hover:text-neutral-900 transition-colors">服務條約</a>
+    </div>
+  </div>
+</footer>
+</div>
+<!-- /component: GlobalFooter (475dd3f9-27a0-4c7e-94a9-a29ff5cd5bdd) -->
+  </div>
+
+  <script>
+    const observerOptions = {
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+    // Sticky Nav Logic
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('glass-nav-sticky');
+      } else {
+        nav.classList.remove('glass-nav-sticky');
+      }
+    });
+  </script>
+
+</body></html>
+```
+
+---
+
+Page: Recommendation Details | NTNU INSUREWISE
+
+```html
+<!DOCTYPE html><html lang="zh-TW"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendation Details | NTNU INSUREWISE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    
+    body {
+      font-family: 'League Spartan', sans-serif;
+      background-color: #f5ede6;
+      color: #2a2a2a;
+      margin: 0;
+    }
+
+    .luxury-ease {
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .grayscale-reveal {
+      filter: grayscale(100%);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .group:hover .grayscale-reveal {
+      filter: grayscale(0%);
+      transform: scale(1.05);
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-up.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .utility-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(42, 42, 42, 0.2);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-outline:hover {
+      background-color: #2a2a2a;
+      color: #f5ede6;
+      border-color: #2a2a2a;
+    }
+
+    .package-card {
+      background: #fdfaf7;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .package-card:hover {
+      box-shadow: 0 20px 40px rgba(42, 42, 42, 0.05);
+      transform: translateY(-8px);
+    }
+
+    .triangle-pointer {
+      width: 0; height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid currentColor;
+    }
+
+    /* Staggered load animation */
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+  </style>
+  <style>sd-component { display: block; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/petite-vue@0.4.1/dist/petite-vue.iife.js" defer init></script>
+</head>
+<body>
+  <div class="min-h-screen flex flex-col" data-sd-id="1">
+    <!-- 1. Navigation -->
+    <!-- component: GlobalNavigation (48ab5cce-364d-44cc-951e-6fd574221f5a) -->
+<div v-scope="{ ...{&quot;activeItem&quot;:&quot;home&quot;,&quot;homeHref&quot;:&quot;#&quot;,&quot;compareHref&quot;:&quot;#compare&quot;,&quot;servicesHref&quot;:&quot;#services&quot;,&quot;aboutHref&quot;:&quot;#about&quot;,&quot;knowledgeHref&quot;:&quot;#knowledge&quot;,&quot;ctaHref&quot;:&quot;#consultation&quot;}, $emit() {} }">
+<nav class="fixed top-0 left-0 w-full h-[80px] z-50 bg-[#f5ede6]/90 backdrop-blur-xl border-b border-[#2a2a2a]/5 flex items-center px-12 justify-between">
+  <a :href="homeHref" id="nav-home-link" class="text-xl font-black tracking-tighter uppercase" :class="{ 'text-neutral-500': activeItem === 'home' }">NTNU INSUREWISE</a>
+  <div class="hidden lg:flex items-center gap-12">
+    <a :href="compareHref" id="nav-compare-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'compare' }">保險比價系統</a>
+    <a :href="servicesHref" id="nav-services-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'services' }">專業保障服務</a>
+    <a :href="aboutHref" id="nav-about-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'about' }">關於我們</a>
+    <a :href="knowledgeHref" id="nav-knowledge-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'knowledge' }">保險知識庫</a>
+  </div>
+  <a :href="ctaHref" id="cta-signup-btn" class="bg-[#2a2a2a] text-[#f5ede6] py-[12px] px-[32px] rounded-full font-bold tracking-[0.1em] text-[12px] transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105">立即諮詢</a>
+</nav>
+</div>
+<!-- /component: GlobalNavigation (48ab5cce-364d-44cc-951e-6fd574221f5a) -->
+
+    <main class="flex-1 pt-32 pb-40 px-6 md:px-12 max-w-[1440px] mx-auto w-full" data-sd-id="2">
+      <!-- Header Section -->
+      <header class="mb-20 reveal-up active" data-sd-id="3">
+        <span class="utility-label text-neutral-400" data-sd-id="4">智能診斷分析</span>
+        <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mt-4 leading-[0.9]" data-sd-id="5">
+          為您精選的<br><span class="italic font-light text-neutral-500" data-sd-id="6">最佳保障組合</span>
+        </h1>
+        <div class="mt-8 h-px bg-neutral-200 w-full max-w-2xl" data-sd-id="7"></div>
+      </header>
+
+      <!-- Package Selection Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8" data-sd-id="8">
+        
+        <!-- Package Card 1 -->
+        <div class="package-card group rounded-3xl overflow-hidden border border-neutral-200 flex flex-col reveal-up active stagger-1" data-sd-id="9">
+          <div class="aspect-[16/10] overflow-hidden bg-neutral-200 relative" data-sd-id="10">
+            <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&amp;fit=crop&amp;q=80&amp;w=800" class="w-full h-full object-cover grayscale-reveal" alt="小資族保障" data-sd-id="11">
+            <div class="absolute top-6 left-6" data-sd-id="12">
+              <span class="bg-white/90 backdrop-blur px-4 py-1 rounded-full utility-label text-[8px]" data-sd-id="13">熱門首選</span>
+            </div>
+          </div>
+          <div class="p-10 flex-1 flex flex-col" data-sd-id="14">
+            <span class="utility-label text-neutral-400 mb-2" data-sd-id="15">核心保障系列</span>
+            <h3 class="text-3xl font-black uppercase tracking-tighter mb-6" data-sd-id="16">小資全面防護包</h3>
+            
+            <div class="space-y-4 mb-10" data-sd-id="17">
+              <div class="flex items-center gap-4 py-3 border-b border-neutral-100" data-sd-id="18">
+                <iconify-icon icon="lucide:stethoscope" class="text-xl text-neutral-400"></iconify-icon>
+                <span class="text-sm font-medium tracking-wide" data-sd-id="19">實支實付醫療險 (20萬限額)</span>
+              </div>
+              <div class="flex items-center gap-4 py-3 border-b border-neutral-100" data-sd-id="20">
+                <iconify-icon icon="lucide:bed" class="text-xl text-neutral-400"></iconify-icon>
+                <span class="text-sm font-medium tracking-wide" data-sd-id="21">住院日額補貼 (2,000/日)</span>
+              </div>
+              <div class="flex items-center gap-4 py-3 border-b border-neutral-100" data-sd-id="22">
+                <iconify-icon icon="lucide:activity" class="text-xl text-neutral-400"></iconify-icon>
+                <span class="text-sm font-medium tracking-wide" data-sd-id="23">意外骨折與傷病給付</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-6" data-sd-id="24">
+              <div class="flex items-end justify-between mb-8" data-sd-id="25">
+                <div class="flex flex-col" data-sd-id="26">
+                  <span class="utility-label text-[8px] text-neutral-400" data-sd-id="27">預估月繳保費</span>
+                  <span class="text-4xl font-black tracking-tighter" data-sd-id="28">$850 <span class="text-sm font-light text-neutral-400" data-sd-id="29">TWD</span></span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4" data-sd-id="30">
+                <a href="#compare" class="btn-outline py-4 rounded-xl utility-label text-center" data-sd-id="31">方案對比</a>
+                <a href="https://draft-61655b42-1470-4ca5-ad96-0a92bdb4a1c4.preview.superdesign.dev" class="bg-[#2a2a2a] text-[#f5ede6] py-4 rounded-xl utility-label text-center hover:bg-neutral-800 transition-all" data-sd-id="32">立即選擇</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Package Card 2 -->
+        <div class="package-card group rounded-3xl overflow-hidden border border-neutral-200 flex flex-col reveal-up active stagger-2" data-sd-id="33">
+          <div class="aspect-[16/10] overflow-hidden bg-neutral-200 relative" data-sd-id="34">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&amp;fit=crop&amp;q=80&amp;w=800" class="w-full h-full object-cover grayscale-reveal" alt="醫療精英方案" data-sd-id="35">
+            <div class="absolute top-6 left-6" data-sd-id="36">
+              <span class="bg-[#2a2a2a] text-[#f5ede6] px-4 py-1 rounded-full utility-label text-[8px]" data-sd-id="37">編輯精選</span>
+            </div>
+          </div>
+          <div class="p-10 flex-1 flex flex-col" data-sd-id="38">
+            <span class="utility-label text-neutral-400 mb-2" data-sd-id="39">高端醫療系列</span>
+            <h3 class="text-3xl font-black uppercase tracking-tighter mb-6" data-sd-id="40">菁英安康升級包</h3>
+            
+            <div class="space-y-4 mb-10" data-sd-id="41">
+              <div class="flex items-center gap-4 py-3 border-b border-neutral-100" data-sd-id="42">
+                <iconify-icon icon="lucide:shield-check" class="text-xl text-neutral-400"></iconify-icon>
+                <span class="text-sm font-medium tracking-wide" data-sd-id="43">雙實支實付組合 (50萬限額)</span>
+              </div>
+              <div class="flex items-center gap-4 py-3 border-b border-neutral-100" data-sd-id="44">
+                <iconify-icon icon="lucide:heart-pulse" class="text-xl text-neutral-400"></iconify-icon>
+                <span class="text-sm font-medium tracking-wide" data-sd-id="45">重大傷病一筆給付 (100萬)</span>
+              </div>
+              <div class="flex items-center gap-4 py-3 border-b border-neutral-100" data-sd-id="46">
+                <iconify-icon icon="lucide:clipboard-check" class="text-xl text-neutral-400"></iconify-icon>
+                <span class="text-sm font-medium tracking-wide" data-sd-id="47">標靶藥物與昂貴器械給付</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-6" data-sd-id="48">
+              <div class="flex items-end justify-between mb-8" data-sd-id="49">
+                <div class="flex flex-col" data-sd-id="50">
+                  <span class="utility-label text-[8px] text-neutral-400" data-sd-id="51">預估月繳保費</span>
+                  <span class="text-4xl font-black tracking-tighter" data-sd-id="52">$1,420 <span class="text-sm font-light text-neutral-400" data-sd-id="53">TWD</span></span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4" data-sd-id="54">
+                <a href="#compare" class="btn-outline py-4 rounded-xl utility-label text-center" data-sd-id="55">方案對比</a>
+                <a href="https://draft-61655b42-1470-4ca5-ad96-0a92bdb4a1c4.preview.superdesign.dev" class="bg-[#2a2a2a] text-[#f5ede6] py-4 rounded-xl utility-label text-center hover:bg-neutral-800 transition-all" data-sd-id="56">立即選擇</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Package Card 3 -->
+        <div class="package-card group rounded-3xl overflow-hidden border border-neutral-200 flex flex-col reveal-up active stagger-3" data-sd-id="57">
+          <div class="aspect-[16/10] overflow-hidden bg-neutral-200 relative" data-sd-id="58">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&amp;fit=crop&amp;q=80&amp;w=800" class="w-full h-full object-cover grayscale-reveal" alt="家庭責任方案" data-sd-id="59">
+          </div>
+          <div class="p-10 flex-1 flex flex-col" data-sd-id="60">
+            <span class="utility-label text-neutral-400 mb-2" data-sd-id="61">資產傳承系列</span>
+            <h3 class="text-3xl font-black uppercase tracking-tighter mb-6" data-sd-id="62">家庭重任防禦盾</h3>
+            
+            <div class="space-y-4 mb-10" data-sd-id="63">
+              <div class="flex items-center gap-4 py-3 border-b border-neutral-100" data-sd-id="64">
+                <iconify-icon icon="lucide:user-check" class="text-xl text-neutral-400"></iconify-icon>
+                <span class="text-sm font-medium tracking-wide" data-sd-id="65">終身壽險 (500萬身故保障)</span>
+              </div>
+              <div class="flex items-center gap-4 py-3 border-b border-neutral-100" data-sd-id="66">
+                <iconify-icon icon="lucide:home" class="text-xl text-neutral-400"></iconify-icon>
+                <span class="text-sm font-medium tracking-wide" data-sd-id="67">房屋貸款償還附加險</span>
+              </div>
+              <div class="flex items-center gap-4 py-3 border-b border-neutral-100" data-sd-id="68">
+                <iconify-icon icon="lucide:graduation-cap" class="text-xl text-neutral-400"></iconify-icon>
+                <span class="text-sm font-medium tracking-wide" data-sd-id="69">子女教育金保障配套</span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-6" data-sd-id="70">
+              <div class="flex items-end justify-between mb-8" data-sd-id="71">
+                <div class="flex flex-col" data-sd-id="72">
+                  <span class="utility-label text-[8px] text-neutral-400" data-sd-id="73">預估月繳保費</span>
+                  <span class="text-4xl font-black tracking-tighter" data-sd-id="74">$3,600 <span class="text-sm font-light text-neutral-400" data-sd-id="75">TWD</span></span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4" data-sd-id="76">
+                <a href="#compare" class="btn-outline py-4 rounded-xl utility-label text-center" data-sd-id="77">方案對比</a>
+                <a href="https://draft-61655b42-1470-4ca5-ad96-0a92bdb4a1c4.preview.superdesign.dev" class="bg-[#2a2a2a] text-[#f5ede6] py-4 rounded-xl utility-label text-center hover:bg-neutral-800 transition-all" data-sd-id="78">立即選擇</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Information Bar -->
+      <div class="mt-32 p-12 border border-neutral-200 rounded-[40px] flex flex-col md:flex-row items-center justify-between gap-12 reveal-up active" data-sd-id="79">
+        <div class="flex-1" data-sd-id="80">
+          <h4 class="text-4xl font-black uppercase tracking-tighter mb-4" data-sd-id="81">找不到完美的方案？</h4>
+          <p class="text-neutral-500 font-light leading-relaxed" data-sd-id="82">
+            您可以與我們的 AI 比價助手對話，針對您的具體預算進行微調，或聯繫我們的專業保障顧問進行一對一諮詢。
+          </p>
+        </div>
+        <div class="flex gap-6" data-sd-id="83">
+          <button class="btn-luxury hover:scale-105" data-sd-id="84">預約專業顧問</button>
+          <a href="https://draft-419b2c2d-7269-4077-8196-d114c01a7c90.preview.superdesign.dev" class="btn-outline px-8 py-4 rounded-full utility-label" data-sd-id="85">返回重新比價</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Components -->
+    <!-- component: FloatingAIAssistant (418b0cda-cd30-411c-aa3f-883568d6de64) -->
+<div v-scope="{ ...{&quot;isChatOpen&quot;:false}, $emit() {} }">
+<div class="fixed bottom-12 right-12 z-50 flex flex-col gap-6 items-end">
+  <!-- AI Chat Window -->
+  <div 
+    class="chat-window w-80 h-96 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+    :class="{ 'active': isChatOpen }"
+  >
+    <div class="p-4 bg-[#2a2a2a] text-[#f5ede6] flex justify-between items-center">
+      <span class="font-bold text-sm uppercase tracking-widest">AI 比價助手</span>
+      <button @click="$emit('toggle', { state: false })">
+        <iconify-icon icon="lucide:x"></iconify-icon>
+      </button>
+    </div>
+    <div class="flex-1 p-4 bg-slate-50 text-slate-900 text-sm overflow-y-auto">
+      <div class="bg-neutral-100 p-3 rounded-xl border border-neutral-200 mb-4">
+        我是保險比價AI助手，可以幫助你找到最適合的保險方案。請問你想要查詢哪種保險？
+      </div>
+    </div>
+    <div class="p-3 border-t border-slate-100 bg-white flex gap-2">
+      <input 
+        type="text" 
+        placeholder="輸入問題..." 
+        class="flex-1 px-3 py-2 bg-slate-100 rounded-lg outline-none text-slate-800 text-xs"
+      >
+      <button 
+        @click="$emit('submit')"
+        class="p-2 bg-[#2a2a2a] text-[#f5ede6] rounded-lg"
+      >
+        <iconify-icon icon="lucide:send"></iconify-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Toggle Button -->
+  <div class="floating-badge">
+    <button 
+      @click="$emit('toggle', { state: !isChatOpen })" 
+      class="w-24 h-24 bg-[#2a2a2a] rounded-full flex flex-col items-center justify-center text-[#f5ede6] shadow-2xl hover:scale-110 luxury-ease"
+    >
+      <iconify-icon icon="lucide:bot" class="text-2xl"></iconify-icon>
+      <span class="text-[6px] uppercase tracking-[0.2em] font-black mt-1">AI 助手</span>
+    </button>
+  </div>
+</div>
+</div>
+<!-- /component: FloatingAIAssistant (418b0cda-cd30-411c-aa3f-883568d6de64) -->
+    <!-- component: GlobalFooter (475dd3f9-27a0-4c7e-94a9-a29ff5cd5bdd) -->
+<div v-scope="{ ...{&quot;healthHref&quot;:&quot;#health&quot;,&quot;autoHref&quot;:&quot;#auto&quot;,&quot;lifeHref&quot;:&quot;#life&quot;,&quot;faqHref&quot;:&quot;#faq&quot;,&quot;claimHref&quot;:&quot;#claims&quot;,&quot;memberHref&quot;:&quot;#member&quot;,&quot;storyHref&quot;:&quot;#story&quot;,&quot;contactHref&quot;:&quot;#contact&quot;,&quot;privacyHref&quot;:&quot;#privacy&quot;,&quot;termsHref&quot;:&quot;#terms&quot;}, $emit() {} }">
+<footer class="bg-[#ede4dc] pt-32 pb-12 px-12 border-t border-neutral-200">
+  <div class="grid grid-cols-12 gap-20 mb-32">
+    <div class="col-span-12 lg:col-span-5">
+       <h4 class="text-3xl font-black uppercase tracking-tighter mb-10">NTNU INSUREWISE</h4>
+       <p class="text-neutral-500 font-light leading-relaxed max-w-md">
+         將幾何精密標準應用於資產守護，為個人與家庭的安全定義全新格局。
+       </p>
+    </div>
+    <div class="col-span-12 lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-12">
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">方案類別</h5>
+          <ul class="space-y-4">
+            <li><a :href="healthHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">醫療保障體系</a></li>
+            <li><a :href="autoHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">菁英車險系統</a></li>
+            <li><a :href="lifeHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">壽險傳承方案</a></li>
+          </ul>
+       </div>
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">客戶服務</h5>
+          <ul class="space-y-4">
+            <li><a :href="faqHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">常見問題庫</a></li>
+            <li><a :href="claimHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">理賠引導</a></li>
+            <li><a :href="memberHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">會員中心</a></li>
+          </ul>
+       </div>
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">關於我們</h5>
+          <ul class="space-y-4">
+            <li><a :href="storyHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">品牌故事</a></li>
+            <li><a :href="contactHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">聯絡窗口</a></li>
+          </ul>
+       </div>
+    </div>
+  </div>
+  <div class="pt-12 border-t border-neutral-200 flex justify-between items-center">
+    <span class="text-[9px] uppercase tracking-widest text-neutral-400">© 2024 NTNU INSUREWISE. 精確、卓越、守護。</span>
+    <div class="flex gap-8 text-[9px] uppercase tracking-widest text-neutral-400">
+       <a :href="privacyHref" class="hover:text-neutral-900 transition-colors">隱私條款</a>
+       <a :href="termsHref" class="hover:text-neutral-900 transition-colors">服務條約</a>
+    </div>
+  </div>
+</footer>
+</div>
+<!-- /component: GlobalFooter (475dd3f9-27a0-4c7e-94a9-a29ff5cd5bdd) -->
+  </div>
+
+  <script>
+    const observerOptions = {
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+  </script>
+</body></html>
+```
+
+---
+
+Page: 結帳確認 | NTNU INSUREWISE
+
+```html
+<!DOCTYPE html><html lang="zh-TW"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>確認投保 | NTNU INSUREWISE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    
+    body {
+      font-family: 'League Spartan', sans-serif;
+      background-color: #f5ede6;
+      color: #2a2a2a;
+      margin: 0;
+    }
+
+    .luxury-ease {
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-text {
+      font-size: 5vw;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-up.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-luxury {
+      background-color: #2a2a2a;
+      color: #f5ede6;
+      padding: 16px 40px;
+      border-radius: 9999px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-outline {
+      border: 1px solid #2a2a2a;
+      color: #2a2a2a;
+      padding: 16px 40px;
+      border-radius: 9999px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .input-field {
+      background: white;
+      border: 1px solid rgba(42, 42, 42, 0.1);
+      padding: 12px 16px;
+      border-radius: 8px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .input-field:focus {
+      border-color: #2a2a2a;
+    }
+
+    .policy-card {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid rgba(42, 42, 42, 0.05);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.02);
+    }
+
+    .grayscale-reveal {
+      filter: grayscale(100%);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .group:hover .grayscale-reveal {
+      filter: grayscale(0%);
+      transform: scale(1.05);
+    }
+
+    .utility-label {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #71717a;
+    }
+
+    /* Custom Checkbox */
+    .custom-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 1px solid #2a2a2a;
+      appearance: none;
+      cursor: pointer;
+      display: inline-block;
+      vertical-align: middle;
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .custom-checkbox:checked::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-weight: bold;
+      font-size: 12px;
+    }
+  </style>
+  <style>sd-component { display: block; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/petite-vue@0.4.1/dist/petite-vue.iife.js" defer init></script>
+</head>
+<body>
+  <div class="min-h-screen flex flex-col" data-sd-id="1">
+    <!-- Header Navigation -->
+    <!-- component: GlobalNavigation (48ab5cce-364d-44cc-951e-6fd574221f5a) -->
+<div v-scope="{ ...{&quot;activeItem&quot;:&quot;home&quot;,&quot;homeHref&quot;:&quot;#&quot;,&quot;compareHref&quot;:&quot;#compare&quot;,&quot;servicesHref&quot;:&quot;#services&quot;,&quot;aboutHref&quot;:&quot;#about&quot;,&quot;knowledgeHref&quot;:&quot;#knowledge&quot;,&quot;ctaHref&quot;:&quot;#consultation&quot;}, $emit() {} }">
+<nav class="fixed top-0 left-0 w-full h-[80px] z-50 bg-[#f5ede6]/90 backdrop-blur-xl border-b border-[#2a2a2a]/5 flex items-center px-12 justify-between">
+  <a :href="homeHref" id="nav-home-link" class="text-xl font-black tracking-tighter uppercase" :class="{ 'text-neutral-500': activeItem === 'home' }">NTNU INSUREWISE</a>
+  <div class="hidden lg:flex items-center gap-12">
+    <a :href="compareHref" id="nav-compare-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'compare' }">保險比價系統</a>
+    <a :href="servicesHref" id="nav-services-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'services' }">專業保障服務</a>
+    <a :href="aboutHref" id="nav-about-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'about' }">關於我們</a>
+    <a :href="knowledgeHref" id="nav-knowledge-link" class="text-[10px] font-[900] tracking-[0.4em] uppercase hover:text-neutral-500 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" :class="{ 'text-neutral-500': activeItem === 'knowledge' }">保險知識庫</a>
+  </div>
+  <a :href="ctaHref" id="cta-signup-btn" class="bg-[#2a2a2a] text-[#f5ede6] py-[12px] px-[32px] rounded-full font-bold tracking-[0.1em] text-[12px] transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105">立即諮詢</a>
+</nav>
+</div>
+<!-- /component: GlobalNavigation (48ab5cce-364d-44cc-951e-6fd574221f5a) -->
+
+    <main class="flex-1 pt-32 pb-40 px-6 md:px-12 max-w-[1440px] mx-auto w-full" data-sd-id="2">
+      <!-- Hero Section -->
+      <div class="mb-16" data-sd-id="3">
+        <h1 class="hero-text font-black reveal-up active uppercase" data-sd-id="4">
+          確認您的<br>
+          <span class="italic font-light text-neutral-500" data-sd-id="5">保險投保</span>
+        </h1>
+        <p class="mt-6 text-xl text-neutral-500 font-light max-w-2xl reveal-up active" style="transition-delay: 100ms;" data-sd-id="6">
+          請檢閱下方投保資訊，確保所有細節正確無誤後，即可完成您的尊榮保障計畫。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-10 gap-16" data-sd-id="7">
+        <!-- Left Column: Personal Information Form -->
+        <div class="lg:col-span-6 reveal-up active" style="transition-delay: 200ms;" data-sd-id="8">
+          <div class="bg-white/40 backdrop-blur-sm p-10 rounded-[32px] border border-white" data-sd-id="9">
+            <h2 class="text-2xl font-bold uppercase tracking-tight mb-8" data-sd-id="10">個人投保資料</h2>
+            <form class="space-y-6" data-sd-id="11">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-sd-id="12">
+                <div data-sd-id="13">
+                  <label class="utility-label block mb-2" data-sd-id="14">姓名</label>
+                  <input type="text" class="input-field" placeholder="請輸入真實姓名" required="" data-sd-id="15">
+                </div>
+                <div data-sd-id="16">
+                  <label class="utility-label block mb-2" data-sd-id="17">電郵</label>
+                  <input type="email" class="input-field" placeholder="name@example.com" required="" data-sd-id="18">
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-sd-id="19">
+                <div data-sd-id="20">
+                  <label class="utility-label block mb-2" data-sd-id="21">電話</label>
+                  <input type="tel" class="input-field" placeholder="09xx-xxx-xxx" required="" data-sd-id="22">
+                </div>
+                <div data-sd-id="23">
+                  <label class="utility-label block mb-2" data-sd-id="24">出生年月日</label>
+                  <input type="date" class="input-field" required="" data-sd-id="25">
+                </div>
+              </div>
+
+              <div data-sd-id="26">
+                <label class="utility-label block mb-2" data-sd-id="27">住宅地址</label>
+                <textarea class="input-field min-h-[100px]" placeholder="請輸入完整通訊地址" required="" data-sd-id="28"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-sd-id="29">
+                <div data-sd-id="30">
+                  <label class="utility-label block mb-2" data-sd-id="31">緊急聯絡人</label>
+                  <input type="text" class="input-field" placeholder="聯絡人姓名" data-sd-id="32">
+                </div>
+                <div data-sd-id="33">
+                  <label class="utility-label block mb-2" data-sd-id="34">緊急聯絡人電話</label>
+                  <input type="tel" class="input-field" placeholder="聯絡人電話" data-sd-id="35">
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Column: Policy Summary Card -->
+        <div class="lg:col-span-4 reveal-up active" style="transition-delay: 300ms;" data-sd-id="36">
+          <div class="policy-card p-10 group" data-sd-id="37">
+            <div class="aspect-video mb-8 overflow-hidden rounded-2xl bg-neutral-100" data-sd-id="38">
+              <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&amp;fit=crop&amp;q=80&amp;w=800" class="w-full h-full object-cover grayscale-reveal" data-sd-id="39">
+            </div>
+            
+            <span class="utility-label" data-sd-id="40">Selected Plan</span>
+            <h3 class="text-3xl font-black uppercase tracking-tighter mt-2 mb-6" data-sd-id="41">無限安康旗艦系列</h3>
+            
+            <div class="space-y-4 border-t border-neutral-100 pt-6" data-sd-id="42">
+              <div class="flex justify-between items-center" data-sd-id="43">
+                <span class="text-sm text-neutral-500" data-sd-id="44">保費總額</span>
+                <span class="text-2xl font-bold" data-sd-id="45">$1,250 <span class="text-xs font-normal opacity-50 uppercase" data-sd-id="46">/ 月</span></span>
+              </div>
+              
+              <ul class="space-y-2 py-4" data-sd-id="47">
+                <li class="flex items-center gap-2 text-sm" data-sd-id="48">
+                  <iconify-icon icon="lucide:check" class="text-neutral-400"></iconify-icon>
+                  <span data-sd-id="49">實支實付醫療上限 $200,000</span>
+                </li>
+                <li class="flex items-center gap-2 text-sm" data-sd-id="50">
+                  <iconify-icon icon="lucide:check" class="text-neutral-400"></iconify-icon>
+                  <span data-sd-id="51">住院日額補貼 $3,000</span>
+                </li>
+                <li class="flex items-center gap-2 text-sm" data-sd-id="52">
+                  <iconify-icon icon="lucide:check" class="text-neutral-400"></iconify-icon>
+                  <span data-sd-id="53">意外重大傷病給付 $1,000,000</span>
+                </li>
+              </ul>
+
+              <div class="bg-[#f5ede6] p-4 rounded-xl" data-sd-id="54">
+                <div class="flex justify-between mb-2" data-sd-id="55">
+                  <span class="utility-label" data-sd-id="56">總保障額度</span>
+                  <span class="text-sm font-bold" data-sd-id="57">$3,500,000</span>
+                </div>
+                <div class="flex justify-between" data-sd-id="58">
+                  <span class="utility-label" data-sd-id="59">投保日期</span>
+                  <span class="text-sm font-bold" data-sd-id="60">2024年10月24日</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Confirmation -->
+      <div class="mt-16 pt-16 border-t border-neutral-200 reveal-up active" style="transition-delay: 400ms;" data-sd-id="61">
+        <div class="max-w-3xl space-y-4 mb-12" data-sd-id="62">
+          <div class="flex items-start gap-4" data-sd-id="63">
+            <input type="checkbox" id="terms" class="custom-checkbox mt-1" data-sd-id="64">
+            <label for="terms" class="text-sm leading-relaxed text-neutral-600" data-sd-id="65">
+              我已閱覽並同意 <a href="#terms" class="underline text-neutral-900" data-sd-id="66">服務條款</a> 與 <a href="#privacy" class="underline text-neutral-900" data-sd-id="67">隱私政策</a>，確認所填資料均為真實且正確。
+            </label>
+          </div>
+          <div class="flex items-start gap-4" data-sd-id="68">
+            <input type="checkbox" id="debit" class="custom-checkbox mt-1" data-sd-id="69">
+            <label for="debit" class="text-sm leading-relaxed text-neutral-600" data-sd-id="70">
+              我授權 NTNU INSUREWISE 定期自本人指定之金融帳戶自動轉帳繳納保費，以確保保障持續有效。
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-6" data-sd-id="71">
+          <a href="#payment" id="cta-confirm-purchase" class="btn-luxury hover:bg-neutral-800 hover:scale-105" data-sd-id="72">
+            確認投保並付款 <iconify-icon icon="lucide:arrow-right" class="ml-4"></iconify-icon>
+          </a>
+          <a href="https://draft-262c6f0f-1a9d-411f-a6a5-a665d290acbf.preview.superdesign.dev" id="cta-back-edit" class="btn-outline hover:bg-neutral-900 hover:text-white hover:scale-105" data-sd-id="73">
+            返回修改細節
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Components -->
+    <!-- component: FloatingAIAssistant (418b0cda-cd30-411c-aa3f-883568d6de64) -->
+<div v-scope="{ ...{&quot;isChatOpen&quot;:false}, $emit() {} }">
+<div class="fixed bottom-12 right-12 z-50 flex flex-col gap-6 items-end">
+  <!-- AI Chat Window -->
+  <div 
+    class="chat-window w-80 h-96 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+    :class="{ 'active': isChatOpen }"
+  >
+    <div class="p-4 bg-[#2a2a2a] text-[#f5ede6] flex justify-between items-center">
+      <span class="font-bold text-sm uppercase tracking-widest">AI 比價助手</span>
+      <button @click="$emit('toggle', { state: false })">
+        <iconify-icon icon="lucide:x"></iconify-icon>
+      </button>
+    </div>
+    <div class="flex-1 p-4 bg-slate-50 text-slate-900 text-sm overflow-y-auto">
+      <div class="bg-neutral-100 p-3 rounded-xl border border-neutral-200 mb-4">
+        我是保險比價AI助手，可以幫助你找到最適合的保險方案。請問你想要查詢哪種保險？
+      </div>
+    </div>
+    <div class="p-3 border-t border-slate-100 bg-white flex gap-2">
+      <input 
+        type="text" 
+        placeholder="輸入問題..." 
+        class="flex-1 px-3 py-2 bg-slate-100 rounded-lg outline-none text-slate-800 text-xs"
+      >
+      <button 
+        @click="$emit('submit')"
+        class="p-2 bg-[#2a2a2a] text-[#f5ede6] rounded-lg"
+      >
+        <iconify-icon icon="lucide:send"></iconify-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Toggle Button -->
+  <div class="floating-badge">
+    <button 
+      @click="$emit('toggle', { state: !isChatOpen })" 
+      class="w-24 h-24 bg-[#2a2a2a] rounded-full flex flex-col items-center justify-center text-[#f5ede6] shadow-2xl hover:scale-110 luxury-ease"
+    >
+      <iconify-icon icon="lucide:bot" class="text-2xl"></iconify-icon>
+      <span class="text-[6px] uppercase tracking-[0.2em] font-black mt-1">AI 助手</span>
+    </button>
+  </div>
+</div>
+</div>
+<!-- /component: FloatingAIAssistant (418b0cda-cd30-411c-aa3f-883568d6de64) -->
+    <!-- component: GlobalFooter (475dd3f9-27a0-4c7e-94a9-a29ff5cd5bdd) -->
+<div v-scope="{ ...{&quot;healthHref&quot;:&quot;#health&quot;,&quot;autoHref&quot;:&quot;#auto&quot;,&quot;lifeHref&quot;:&quot;#life&quot;,&quot;faqHref&quot;:&quot;#faq&quot;,&quot;claimHref&quot;:&quot;#claims&quot;,&quot;memberHref&quot;:&quot;#member&quot;,&quot;storyHref&quot;:&quot;#story&quot;,&quot;contactHref&quot;:&quot;#contact&quot;,&quot;privacyHref&quot;:&quot;#privacy&quot;,&quot;termsHref&quot;:&quot;#terms&quot;}, $emit() {} }">
+<footer class="bg-[#ede4dc] pt-32 pb-12 px-12 border-t border-neutral-200">
+  <div class="grid grid-cols-12 gap-20 mb-32">
+    <div class="col-span-12 lg:col-span-5">
+       <h4 class="text-3xl font-black uppercase tracking-tighter mb-10">NTNU INSUREWISE</h4>
+       <p class="text-neutral-500 font-light leading-relaxed max-w-md">
+         將幾何精密標準應用於資產守護，為個人與家庭的安全定義全新格局。
+       </p>
+    </div>
+    <div class="col-span-12 lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-12">
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">方案類別</h5>
+          <ul class="space-y-4">
+            <li><a :href="healthHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">醫療保障體系</a></li>
+            <li><a :href="autoHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">菁英車險系統</a></li>
+            <li><a :href="lifeHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">壽險傳承方案</a></li>
+          </ul>
+       </div>
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">客戶服務</h5>
+          <ul class="space-y-4">
+            <li><a :href="faqHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">常見問題庫</a></li>
+            <li><a :href="claimHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">理賠引導</a></li>
+            <li><a :href="memberHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">會員中心</a></li>
+          </ul>
+       </div>
+       <div>
+          <h5 class="text-[10px] font-black tracking-[0.4em] uppercase text-neutral-800 mb-8 border-b-2 border-neutral-300 w-fit pb-1">關於我們</h5>
+          <ul class="space-y-4">
+            <li><a :href="storyHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">品牌故事</a></li>
+            <li><a :href="contactHref" class="text-xs uppercase tracking-widest hover:text-neutral-500 transition-colors">聯絡窗口</a></li>
+          </ul>
+       </div>
+    </div>
+  </div>
+  <div class="pt-12 border-t border-neutral-200 flex justify-between items-center">
+    <span class="text-[9px] uppercase tracking-widest text-neutral-400">© 2024 NTNU INSUREWISE. 精確、卓越、守護。</span>
+    <div class="flex gap-8 text-[9px] uppercase tracking-widest text-neutral-400">
+       <a :href="privacyHref" class="hover:text-neutral-900 transition-colors">隱私條款</a>
+       <a :href="termsHref" class="hover:text-neutral-900 transition-colors">服務條約</a>
+    </div>
+  </div>
+</footer>
+</div>
+<!-- /component: GlobalFooter (475dd3f9-27a0-4c7e-94a9-a29ff5cd5bdd) -->
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+  </script>
+
+</body></html>
+```
+
+Please reference these designs and implement them into our codebase; Try to understand the structure, which part of our codebase is relevant and implement
