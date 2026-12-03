@@ -17,6 +17,12 @@ npm run build    # 產出 dist/
 npm run preview  # 預覽 build 結果
 ```
 
+## 部署到 Vercel
+
+- Root Directory 設為 `frontend`（`package.json` 在這裡；設錯會出現 `vite build exited with 127`）。
+- Framework：Vite；Build Command：`npm run build`；Output Directory：`dist`。
+- `vercel.json` 把 `/api/` 以外的路徑都導回 `index.html`，讓 `/compare/car` 等網址可以直接開啟或重新整理。`/api/` 保留給後端。
+
 ## 示範操作
 
 | 項目 | 說明 |
