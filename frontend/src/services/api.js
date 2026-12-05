@@ -3,7 +3,7 @@
 // 後端完成後把每個函式改成 fetch('/api/...')，函式名稱與回傳格式保持不變。
 // 這份函式清單即後端 API 的初稿，見 frontend/README.md。
 
-import { categories } from './mock/categories'
+import { categories, LIFESTYLE_OPTIONS, PERIOD_LABEL } from './mock/categories'
 import { companies } from './mock/companies'
 import { plans } from './mock/plans'
 import { terms } from './mock/terms'
@@ -11,6 +11,9 @@ import { scenarios } from './mock/scenarios'
 import { estimatePremium, totalCoverage } from '@/logic/premium'
 import { load, save, uid } from '@/stores/persist'
 import { FAIL_CARD, REPORT_PRICE } from '@/config'
+import { assistantReply } from '@/logic/assistant'
+import { nextTurn, RECOMMEND_RE } from '@/logic/assistantFlow'
+import { topRecommendations } from '@/logic/recommend'
 
 const DELAY = import.meta.env?.MODE === 'test' ? 0 : 120
 const wait = (ms = DELAY) => new Promise((r) => setTimeout(r, ms))
@@ -80,6 +83,63 @@ export const api = {
   async getTerms() {
     await wait()
     return clone(terms)
+  },
+
+  // ---------- AI 助手 ----------
+  /**
+   * POST /api/assistant/chat
+   * 原型以規則式對話（logic/assistantFlow.js）產生回覆；正式版改由後端（可接 LLM＋工具呼叫查方案、算推薦）回覆，格式不變。
+   * @param {{ text?: string, value?: string, label?: string, state?: object|null, saved?: Record<string, object> }} input
+   *   text：使用者打字內容；value：快速回覆值；state：上一回合回傳的對話狀態；saved：使用者已存的各類別條件
+   * @returns {Promise<{ messages: Array<{ text: string, quick: object[], plans: object[], links: object[] }>, state: object|null,
+   *   result: { categoryId: string, conditions: object, reused: boolean } | null }>}
+   */
+  async assistantChat({ text = '', value = '', state = null, saved = {} } = {}) {
+    await wait()
+    const ctx = { categories, terms, saved }
+    const msg = (m) => ({ text: '', quick: [], plans: [], links: [], ...m })
+    const termHit = terms.some((t) => text.includes(t.name.replace(/（.*）/, '')))
+
+    // 一般問答（不在推薦對話中，也不是推薦類問題）
+    if (!state?.active && value !== 'cmd:start' && !(RECOMMEND_RE.test(text) && !termHit) && !value.startsWith('cat:')) {
+      const r = assistantReply(text, terms)
+      const unknown = r.text.includes('目前我可以協助')
+      return { messages: [msg({ ...r, quick: unknown ? [{ label: '幫我挑保險', value: 'cmd:start' }] : [] })], state: null, result: null }
+    }
+
+    const turn = nextTurn(state, { text, value }, ctx)
+    if (!turn.result) return { messages: [msg(turn.reply)], state: turn.state, result: null }
+
+    const { categoryId, conditions } = turn.result
+    const category = categories.find((c) => c.id === categoryId)
+    const list = plans.filter((p) => p.categoryId === categoryId).map((p) => decoratePlan(p, conditions.basics))
+    const periodLabel = PERIOD_LABEL[category.premiumPeriod] || ''
+    const scoreCtx = {
+      coverageLabels: Object.fromEntries(category.coverages.map((c) => [c.key, c.label])),
+      lifestyleLabels: Object.fromEntries(LIFESTYLE_OPTIONS.map((o) => [o.id, o.label])),
+      periodLabel: periodLabel + ' ',
+    }
+    const top = topRecommendations(list, conditions, scoreCtx, 3)
+    const cards = top.map((r, i) => ({
+      id: r.plan.id,
+      rank: i + 1,
+      company: r.plan.company.name,
+      name: r.plan.name,
+      premium: r.plan.premium.amount,
+      periodLabel,
+      score: r.score,
+      reason: r.reasons[0] || r.plan.pros[0],
+    }))
+    const links = [
+      { label: '查看完整比較', to: `/compare/${categoryId}` },
+      { label: '推薦詳情', to: `/recommend/${categoryId}` },
+      { label: '決策輔助（差異・優缺點・理賠試算）', to: { path: `/decision/${categoryId}`, query: { plans: cards.slice(0, 2).map((c) => c.id).join(',') } } },
+    ]
+    return {
+      messages: [msg({ ...turn.reply, plans: cards, links, quick: [{ label: '重新開始', value: 'cmd:start' }] })],
+      state: null,
+      result: clone(turn.result),
+    }
   },
 
   /** GET /api/scenarios?category= */

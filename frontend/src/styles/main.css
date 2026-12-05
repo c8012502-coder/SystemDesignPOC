@@ -9,24 +9,95 @@
   --font-sans: 'League Spartan', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 }
 
+/* ===== 主題（米色／深色）=====
+   路由 meta.theme 決定 <html data-theme>；顏色變數改變時，使用這些變數的元素以 0.8s 漸變 */
+:root {
+  --iw-bg: #f5ede6;
+  --iw-fg: #2a2a2a;
+  --iw-bar: rgba(245, 237, 230, 0.9);
+  --iw-panel: #ede4dc;
+  --iw-line: rgba(42, 42, 42, 0.08);
+  --iw-hover: #ede4dc;
+  --iw-accent: #2a2a2a;
+  --iw-accent-hover: #404040;
+  --iw-accent-fg: #f5ede6;
+  --iw-theme-duration: 0.8s;
+}
+[data-theme='dark'] {
+  --iw-bg: #0a0a0a;
+  --iw-fg: #fdf8f3;
+  --iw-bar: rgba(10, 10, 10, 0.72);
+  --iw-panel: #111111;
+  --iw-line: rgba(255, 255, 255, 0.1);
+  --iw-hover: rgba(255, 255, 255, 0.06);
+  --iw-accent: #dc2626;
+  --iw-accent-hover: #b91c1c;
+  --iw-accent-fg: #ffffff;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --iw-theme-duration: 0s;
+  }
+}
+
 /* 基礎樣式 */
 @layer base {
   html {
-    background-color: #f5ede6;
+    background-color: var(--iw-bg);
     scroll-behavior: smooth;
+    transition: background-color var(--iw-theme-duration) ease;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #f5ede6;
-    color: #2a2a2a;
+    background-color: var(--iw-bg);
+    color: var(--iw-fg);
     margin: 0;
     overflow-x: hidden;
+    transition:
+      background-color var(--iw-theme-duration) ease,
+      color var(--iw-theme-duration) ease;
   }
 }
 
 /* 自訂元件樣式放在 components layer，讓 Tailwind 工具類別（如 lg:hidden、!py-2）可以覆蓋 */
 @layer components {
+  /* ===== 主題化外框（導覽列、頁尾、選單）：顏色跟著 --iw-* 漸變 ===== */
+  .iw-themed {
+    transition:
+      background-color var(--iw-theme-duration) ease,
+      color var(--iw-theme-duration) ease,
+      border-color var(--iw-theme-duration) ease;
+  }
+  .iw-bar {
+    background-color: var(--iw-bar);
+    color: var(--iw-fg);
+    border-color: var(--iw-line);
+  }
+  .iw-panel {
+    background-color: var(--iw-panel);
+    color: var(--iw-fg);
+    border-color: var(--iw-line);
+  }
+  .iw-surface {
+    background-color: var(--iw-bg);
+    color: var(--iw-fg);
+    border-color: var(--iw-line);
+  }
+  .iw-line {
+    border-color: var(--iw-line);
+  }
+  .iw-hover:hover {
+    background-color: var(--iw-hover);
+  }
+  .iw-accent-border {
+    border-color: var(--iw-accent);
+  }
+  .iw-accent-fill {
+    background-color: var(--iw-accent);
+    color: var(--iw-accent-fg);
+  }
+
   /* ===== 動畫與緩動 ===== */
   .luxury-ease {
     transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
@@ -95,8 +166,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    background-color: #2a2a2a;
-    color: #f5ede6;
+    background-color: var(--iw-accent);
+    color: var(--iw-accent-fg);
     padding: 12px 32px;
     border-radius: 9999px;
     font-weight: 700;
@@ -106,7 +177,7 @@
     cursor: pointer;
   }
   .btn-luxury:hover:not(:disabled) {
-    background-color: #404040;
+    background-color: var(--iw-accent-hover);
     transform: scale(1.03);
   }
   .btn-luxury:disabled {
@@ -119,8 +190,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    border: 1px solid #2a2a2a;
-    color: #2a2a2a;
+    border: 1px solid var(--iw-fg);
+    color: var(--iw-fg);
     padding: 12px 32px;
     border-radius: 9999px;
     font-weight: 700;
@@ -130,8 +201,8 @@
     cursor: pointer;
   }
   .btn-outline:hover:not(:disabled) {
-    background-color: #2a2a2a;
-    color: #f5ede6;
+    background-color: var(--iw-fg);
+    color: var(--iw-bg);
   }
   .btn-outline:disabled {
     opacity: 0.35;
@@ -332,5 +403,310 @@
   .reveal-up {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* =====================================================================
+   首頁動畫展示（home-showcase，參考 改動程式碼參考.txt／改動需求.txt）
+   階段 class 掛在 .sc-root：is-stacked → is-scatter → is-gray → is-done
+   進場與散開都用 transition（參考稿用 animation forwards 會蓋掉散開的 transform）
+   ===================================================================== */
+@layer components {
+  .sc-root {
+    --sc-red: #dc2626;
+    --sc-line: #d4c5b9;
+    --sc-card-w: 540px;
+    --sc-card-h: 405px;
+  }
+  .sc-dots {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .sc-playfair {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+  .sc-red {
+    color: var(--sc-red);
+  }
+
+  /* 玻璃卡片（也用於首頁下方保留區塊） */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+    transition:
+      border-color 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.5s ease;
+  }
+
+  .sc-stage {
+    width: var(--sc-card-w);
+    height: var(--sc-card-h);
+  }
+
+  /* ---- 卡片：初始 → 堆疊 → 散開 ---- */
+  /* 卡片外形：長方圓角（堆疊時尺寸 540×405，圓角 32px），白色細邊＋深陰影讓每一層的輪廓清楚 */
+  .sc-card {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    isolation: isolate; /* 讓 overflow + 圓角在 transform 時也能正確裁切照片 */
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+      0 28px 60px -16px rgba(0, 0, 0, 0.75),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    opacity: 0;
+    transform: translate(0, 80px) scale(0.85);
+    transition:
+      opacity 1.4s cubic-bezier(0.23, 1, 0.32, 1),
+      transform 1.4s cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 0.7s ease,
+      box-shadow 0.7s ease;
+    transition-delay: var(--delay, 0s);
+    will-change: transform, opacity;
+    pointer-events: none;
+  }
+  /* 逐層堆疊：位移慢（1.6s），不透明度快（0.5s），避免進場中的卡片與下層半透明混在一起 */
+  .sc-card {
+    transition-duration: 0.5s, 1.6s, 0.7s, 0.7s;
+  }
+  .is-stacked .sc-card {
+    opacity: 1;
+    transform: translate(var(--ox), var(--oy)) rotate(var(--rot)) scale(1);
+  }
+  .is-scatter .sc-card {
+    transition-duration: 1.2s, 1.2s, 0.7s, 0.7s;
+    transition-delay: calc(var(--i) * 0.06s);
+    transform: translate(var(--sx), var(--sy)) rotate(var(--srot)) scale(var(--sscale));
+  }
+  .is-done .sc-card {
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .sc-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    filter: grayscale(0%);
+    transition:
+      filter 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .is-gray .sc-img {
+    filter: grayscale(100%);
+  }
+  .sc-shade,
+  .sc-label {
+    opacity: 0;
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+  }
+  .sc-label {
+    transform: translateY(15px);
+  }
+
+  /* 動畫結束後，滑鼠停留或鍵盤聚焦才顯示類別內容 */
+  .is-done .sc-card:hover,
+  .is-done .sc-card:focus-visible {
+    z-index: 99 !important;
+    transition-duration: 0.5s;
+    transform: translate(var(--sx), var(--sy)) rotate(0deg) scale(0.78);
+    border-color: rgba(220, 38, 38, 0.6);
+    box-shadow: 0 0 50px rgba(220, 38, 38, 0.25);
+    outline: none;
+  }
+  .is-done .sc-card:hover .sc-img,
+  .is-done .sc-card:focus-visible .sc-img {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+  }
+  .is-done .sc-card:hover .sc-shade,
+  .is-done .sc-card:focus-visible .sc-shade,
+  .is-done .sc-card:hover .sc-label,
+  .is-done .sc-card:focus-visible .sc-label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- 品牌文字：白色筆劃由左至右書寫 → 填滿白色 → 移到左上角後淡出 ---- */
+  .sc-stroke text {
+    fill: transparent;
+    stroke: #fdf8f3;
+    stroke-width: 1.1;
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation:
+      sc-draw-text 2.4s cubic-bezier(0.45, 0, 0.25, 1) forwards 0.4s,
+      sc-fill-text 0.6s ease-out forwards 2.6s;
+  }
+  @keyframes sc-draw-text {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes sc-fill-text {
+    to {
+      fill: #fdf8f3;
+    }
+  }
+  /* 「筆」：遮罩由左往右移動，只露出已寫過的部分 */
+  .sc-pen-rect {
+    transform: translateX(-700px);
+    animation: sc-pen-move 2.4s cubic-bezier(0.45, 0, 0.25, 1) forwards 0.4s;
+  }
+  @keyframes sc-pen-move {
+    to {
+      transform: translateX(0);
+    }
+  }
+  .sc-brand {
+    transition:
+      transform 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.5s ease 0.6s;
+  }
+  .is-scatter .sc-brand {
+    transform: translate(-38vw, -40vh) scale(0.3);
+    opacity: 0;
+  }
+
+  /* ---- 米色虛線神經連結 ---- */
+  .sc-line {
+    fill: none;
+    stroke: var(--sc-line);
+    stroke-width: 1.5;
+    stroke-dasharray: 6, 4;
+    stroke-dashoffset: 100;
+    opacity: 0;
+    transition:
+      stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .is-scatter .sc-line {
+    stroke-dashoffset: 0;
+    opacity: 0.6;
+  }
+  .is-gray .sc-line {
+    animation: sc-pulse 3s infinite ease-in-out;
+  }
+  @keyframes sc-pulse {
+    0%,
+    100% {
+      opacity: 0.3;
+      stroke-width: 2;
+    }
+    50% {
+      opacity: 0.6;
+      stroke-width: 3.5;
+    }
+  }
+
+  /* ---- 標語逐字、說明淡入 ---- */
+  .sc-chars > span,
+  .sc-chars .sc-red > span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .is-scatter .sc-chars span {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .sc-fade {
+    opacity: 0;
+    transition: opacity 1s ease-out;
+  }
+  .is-scatter .sc-fade {
+    opacity: 1;
+  }
+
+  /* ---- 手機／觸控：卡片縮小，散開後改為標語下方的格線並直接顯示名稱 ---- */
+  .sc-compact {
+    --sc-card-w: 280px;
+    --sc-card-h: 210px;
+  }
+  .sc-compact .sc-label,
+  .sc-compact .sc-shade {
+    opacity: 1;
+    transform: none;
+  }
+  .sc-compact .sc-img {
+    filter: none !important;
+  }
+  .sc-compact .sc-desc {
+    display: none;
+  }
+  /* 手機散開：堆疊區改為 2 欄格線（平板 3 欄），卡片依序浮現 */
+  .sc-compact.is-scatter .sc-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+  }
+  @media (min-width: 640px) {
+    .sc-compact.is-scatter .sc-stage {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .sc-compact.is-done .sc-card:hover,
+  .sc-compact.is-done .sc-card:focus-visible {
+    transform: none;
+  }
+  .sc-compact.is-scatter .sc-card {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 4 / 3;
+    opacity: 1;
+    transform: none;
+    border-radius: 16px;
+    animation: sc-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 0.08s);
+  }
+  .sc-compact.is-scatter .sc-brand {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  @keyframes sc-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-card,
+  .sc-img,
+  .sc-brand,
+  .sc-line,
+  .sc-fade,
+  .sc-chars span {
+    transition: none !important;
+    animation: none !important;
+  }
+  .sc-stroke text {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill: #fdf8f3;
+  }
+  .sc-pen-rect {
+    animation: none;
+    transform: none;
   }
 }

@@ -19,4 +19,12 @@ export const scenarios = [
   { id: 'fire-typhoon', categoryId: 'fire', name: '颱風淹水', desc: '颱風豪雨導致一樓淹水', coverageKey: 'typhoonFlood', defaultLoss: 200000, free: false },
   { id: 'fire-burglary', categoryId: 'fire', name: '居家遭竊', desc: '出遊期間遭闖空門，筆電與家電被偷', coverageKey: 'theftHome', defaultLoss: 80000, free: false },
   { id: 'fire-leak', categoryId: 'fire', name: '漏水損及樓下', desc: '浴室管線漏水，樓下天花板需修繕', coverageKey: 'publicLiability', defaultLoss: 60000, free: false },
+
+  { id: 'health-surgery', categoryId: 'health', name: '住院開刀', desc: '急性闌尾炎住院開刀 5 天，自費耗材與病房差額', coverageKey: 'hospitalMisc', defaultLoss: 120000, free: true },
+  { id: 'health-outpatient', categoryId: 'health', name: '骨折門診手術', desc: '運動扭傷骨折，門診進行復位固定手術', coverageKey: 'outpatientSurgery', defaultLoss: 40000, free: false },
+  { id: 'health-cancer', categoryId: 'health', name: '確診癌症', desc: '確診癌症並取得重大傷病證明，需長期治療', coverageKey: 'criticalIllness', defaultLoss: 800000, free: false },
+
+  { id: 'life-death', categoryId: 'life', name: '疾病身故', desc: '家庭支柱因病身故；損失金額請填家人需要的生活費與房貸餘額', coverageKey: 'death', defaultLoss: 8000000, free: true },
+  { id: 'life-disability', categoryId: 'life', name: '完全失能', desc: '重病導致完全失能、無法工作；損失金額請填需要的照護與生活費', coverageKey: 'disability', defaultLoss: 6000000, free: false },
+  { id: 'life-accident', categoryId: 'life', name: '意外身故', desc: '通勤途中發生交通意外身故（計算意外身故附約額外給付）', coverageKey: 'accidentalDeath', defaultLoss: 3000000, free: false },
 ]

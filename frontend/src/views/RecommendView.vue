@@ -9,7 +9,7 @@ import FavoriteButton from '@/components/ui/FavoriteButton.vue'
 import RichText from '@/components/ui/RichText.vue'
 import { useCategoryData } from '@/composables/useCategoryData'
 import { topRecommendations } from '@/logic/recommend'
-import { amountShort, money } from '@/logic/format'
+import { coverageText, money } from '@/logic/format'
 import { useCompareStore } from '@/stores/compare'
 
 const route = useRoute()
@@ -75,7 +75,7 @@ function addToCompare(planId) {
                 <div v-for="c in category.coverages.filter((c) => r.plan.coverages[c.key]).slice(0, 4)" :key="c.key" class="flex items-center gap-4 py-2.5 border-b border-neutral-100">
                   <Icon :icon="covIcon(c.key)" class="text-lg text-neutral-400 shrink-0" />
                   <span class="text-sm font-medium flex-1">{{ c.label }}</span>
-                  <span class="text-sm text-neutral-500">{{ amountShort(r.plan.coverages[c.key].amount) }}</span>
+                  <span class="text-sm text-neutral-500">{{ coverageText(r.plan.coverages[c.key]) }}</span>
                 </div>
               </div>
 

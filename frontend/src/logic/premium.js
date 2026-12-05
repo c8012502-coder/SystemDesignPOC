@@ -42,7 +42,23 @@ function fireFactor(plan, b) {
   return f
 }
 
-const FACTORS = { car: carFactor, scooter: scooterFactor, travel: travelFactor, fire: fireFactor }
+function healthFactor(plan, b) {
+  const age = num(b.insuredAge, 35)
+  const ageF = age < 18 ? 0.8 : age < 30 ? 0.85 : age < 40 ? 1 : age < 50 ? 1.35 : age < 60 ? 1.8 : 2.4
+  const occF = { 1: 1, 2: 1, 3: 1.1, 4: 1.25, 5: 1.5, 6: 1.8 }[b.occupationClass] ?? 1
+  return ageF * occF
+}
+
+function lifeFactor(plan, b) {
+  const age = num(b.insuredAge, 35)
+  // 定期壽險保費隨年齡大致呈指數成長：35 歲為基準，每多 1 歲約 +7%
+  const ageF = Math.pow(1.07, clamp(age, 20, 70) - 35)
+  const smokeF = b.smoker === 'yes' ? 1.4 : 1
+  const termF = { 10: 0.8, 20: 1, 30: 1.3 }[b.termYears] ?? 1
+  return ageF * smokeF * termF
+}
+
+const FACTORS = { car: carFactor, scooter: scooterFactor, travel: travelFactor, fire: fireFactor, health: healthFactor, life: lifeFactor }
 
 /**
  * @param {object} plan 方案
@@ -58,7 +74,7 @@ export function estimatePremium(plan, basics) {
   return {
     amount: Math.round((plan.basePremium * factor) / 10) * 10,
     estimated: true,
-    basis: '依您輸入的條件，以基準費率乘上年齡、車價／坪數等係數估算',
+    basis: '依您輸入的條件，以基準費率乘上年齡、車價／坪數、職業類別、吸菸與否等係數估算',
   }
 }
 

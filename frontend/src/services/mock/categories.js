@@ -1,4 +1,5 @@
-// 產險類別與條件欄位定義（design D4 Category）
+// 保險類別與條件欄位定義（design D4 Category）
+// showcase：首頁動畫展示卡片（order 為堆疊／散開順序，tag 為英文標籤），沒有此欄位的類別不出現在首頁動畫
 // premiumPeriod：保費計價單位，條件輸入中的預算也使用同一單位
 
 const IMG = (id, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=${w}`
@@ -22,6 +23,7 @@ export const categories = [
   {
     id: 'car',
     name: '汽車險',
+    showcase: { order: 1, tag: 'Auto', image: IMG('1533473359331-0135ef1b58bf') },
     tagline: '交通與責任',
     icon: 'lucide:car',
     image: IMG('1494976388531-d1058494cdd8'),
@@ -47,6 +49,7 @@ export const categories = [
   {
     id: 'scooter',
     name: '機車險',
+    showcase: { order: 2, tag: 'Moto', image: IMG('1558981403-c5f9899a28bc') },
     tagline: '通勤與代步',
     icon: 'mdi:motorbike',
     image: IMG('1558981403-c5f9899a28bc'),
@@ -80,6 +83,7 @@ export const categories = [
   {
     id: 'travel',
     name: '旅平險',
+    showcase: { order: 0, tag: 'Travel', image: IMG('1476514525535-07fb3b4ae5f1') },
     tagline: '旅遊與海外',
     icon: 'lucide:plane',
     image: IMG('1436491865332-7a61a109cc05'),
@@ -141,6 +145,82 @@ export const categories = [
       },
     ],
     defaultBudget: [1500, 5000],
+  },
+  {
+    id: 'health',
+    name: '醫療險',
+    tagline: '住院與手術',
+    icon: 'lucide:stethoscope',
+    image: IMG('1576091160550-2173dba999ef'),
+    showcase: { order: 3, tag: 'Health', image: IMG('1576091160550-2173dba999ef') },
+    description: '實支實付補足健保不給付的病房差額、手術與住院雜費，生病住院不必擔心醫療費用。',
+    highlights: ['住院醫療雜費實支實付', '手術費用（含門診手術）', '重大傷病一次給付'],
+    premiumPeriod: 'year',
+    coverages: [
+      { key: 'roomFee', label: '住院病房費（每日）' },
+      { key: 'hospitalMisc', label: '住院醫療雜費', term: 'actualExpense' },
+      { key: 'surgery', label: '住院手術費' },
+      { key: 'outpatientSurgery', label: '門診手術費' },
+      { key: 'dailyCash', label: '住院日額（每日）' },
+      { key: 'criticalIllness', label: '重大傷病一次金' },
+    ],
+    conditionFields: [
+      { key: 'insuredAge', label: '被保險人年齡', type: 'number', min: 0, max: 75, unit: '歲', placeholder: '例如 35' },
+      {
+        key: 'occupationClass',
+        label: '職業類別',
+        type: 'select',
+        options: [
+          { value: '1', label: '第 1 類（內勤、學生）' },
+          { value: '2', label: '第 2 類（外勤業務）' },
+          { value: '3', label: '第 3 類（輕度勞力）' },
+          { value: '4', label: '第 4 類（技術勞力）' },
+          { value: '5', label: '第 5 類（高處、重機具）' },
+          { value: '6', label: '第 6 類（高風險職業）' },
+        ],
+      },
+    ],
+    defaultBudget: [3000, 15000],
+  },
+  {
+    id: 'life',
+    name: '壽險',
+    tagline: '家庭與責任',
+    icon: 'lucide:heart-handshake',
+    image: IMG('1609220136736-443140cffec6'),
+    showcase: { order: 4, tag: 'Life', image: IMG('1609220136736-443140cffec6') },
+    description: '定期壽險以較低保費換取高額身故保障，在房貸、子女教育等責任最重的階段守護家人。',
+    highlights: ['身故／完全失能保險金', '意外身故加倍給付', '失能豁免保費'],
+    premiumPeriod: 'year',
+    coverages: [
+      { key: 'death', label: '身故保險金', term: 'termLife' },
+      { key: 'disability', label: '完全失能保險金' },
+      { key: 'accidentalDeath', label: '意外身故附約' },
+      { key: 'waiver', label: '豁免保費', term: 'premiumWaiver' },
+    ],
+    conditionFields: [
+      { key: 'insuredAge', label: '被保險人年齡', type: 'number', min: 20, max: 70, unit: '歲', placeholder: '例如 35' },
+      {
+        key: 'smoker',
+        label: '是否吸菸',
+        type: 'select',
+        options: [
+          { value: 'no', label: '不吸菸' },
+          { value: 'yes', label: '吸菸' },
+        ],
+      },
+      {
+        key: 'termYears',
+        label: '保障年期',
+        type: 'select',
+        options: [
+          { value: '20', label: '20 年' },
+          { value: '10', label: '10 年' },
+          { value: '30', label: '30 年' },
+        ],
+      },
+    ],
+    defaultBudget: [3000, 20000],
   },
 ]
 

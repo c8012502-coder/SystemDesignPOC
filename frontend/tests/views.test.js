@@ -4,9 +4,10 @@ import { mount, flushPromises } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import App from '@/App.vue'
-import { routes } from '@/router'
+import CategoryShowcase from '@/components/home/CategoryShowcase.vue'
+import { nextTick } from 'vue'
+import { routes, installGuards } from '@/router'
 import { reveal } from '@/directives/reveal'
-import { useAuthStore } from '@/stores/auth'
 import { useCompareStore } from '@/stores/compare'
 
 let warnSpy
@@ -16,9 +17,7 @@ async function setup(path) {
   const pinia = createPinia()
   setActivePinia(pinia)
   const router = createRouter({ history: createMemoryHistory(), routes })
-  router.beforeEach((to) => {
-    if (to.meta.requiresAuth && !useAuthStore().user) return { name: 'login', query: { redirect: to.fullPath } }
-  })
+  installGuards(router)
   router.push(path)
   await router.isReady()
   const wrapper = mount(App, {
@@ -68,7 +67,7 @@ afterEach(() => {
 
 describe('static pages render', () => {
   it.each([
-    ['/', '找到符合你需求'],
+    ['/', '不用反覆填資料、切換頁面'],
     ['/select', '選擇您要比較的'],
     ['/glossary', '保險知識庫'],
     ['/data-sources', '保費資料從哪裡來'],
@@ -84,10 +83,158 @@ describe('static pages render', () => {
     wrapper.unmount()
   })
 
+  it('home is dark, other pages are light (theme follows route)', async () => {
+    const { wrapper, router } = await setup('/')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    await go(router, '/select')
+    expect(document.documentElement.dataset.theme).toBe('light')
+    await go(router, '/')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    wrapper.unmount()
+  })
+
   it('protected routes redirect to login', async () => {
     const { wrapper, router } = await setup('/member')
     expect(router.currentRoute.value.name).toBe('login')
     expect(router.currentRoute.value.query.redirect).toBe('/member')
+    wrapper.unmount()
+  })
+})
+
+describe('home showcase animation', () => {
+  async function mountShowcase() {
+    const router = createRouter({ history: createMemoryHistory(), routes })
+    router.push('/')
+    await router.isReady()
+    const wrapper = mount(CategoryShowcase, { global: { plugins: [createPinia(), router], stubs: { Icon: { template: '<i />' } } }, attachTo: document.body })
+    return { wrapper, router }
+  }
+  afterEach(() => {
+    vi.useRealTimers()
+    delete window.matchMedia
+  })
+
+  it('plays stack → scatter → gray → done; cards only become interactive after the animation', async () => {
+    // 逐層往上堆疊：後進場的卡片 z-index 較高
+    vi.useFakeTimers()
+    const { wrapper } = await mountShowcase()
+    const root = () => wrapper.find('[data-testid="showcase"]').classes()
+    const cards = wrapper.findAll('.sc-card')
+    expect(cards.map((c) => c.attributes('data-category'))).toEqual(['travel', 'car', 'scooter', 'health', 'life'])
+    const z = cards.map((c) => Number(c.element.style.zIndex))
+    expect(z).toEqual([...z].sort((a, b) => a - b)) // 後進場的在上層
+    const delays = cards.map((c) => parseFloat(c.element.style.getPropertyValue('--delay')))
+    expect(delays.every((d, i) => i === 0 || d - delays[i - 1] >= 0.5)).toBe(true) // 每層間隔 ≥ 0.5s
+    expect(root()).not.toContain('is-done')
+    expect(cards[0].attributes('tabindex')).toBe('-1')
+
+    vi.advanceTimersByTime(100)
+    await nextTick()
+    expect(root()).toContain('is-stacked')
+    expect(root()).not.toContain('is-scatter')
+
+    vi.advanceTimersByTime(3000) // 3.1s：仍在逐層堆疊
+    await nextTick()
+    expect(root()).not.toContain('is-scatter')
+
+    vi.advanceTimersByTime(1300) // 4.4s
+    await nextTick()
+    expect(root()).toContain('is-scatter')
+    expect(root()).not.toContain('is-done')
+
+    vi.advanceTimersByTime(2300) // 6.7s
+    await nextTick()
+    expect(root()).toContain('is-done')
+    expect(wrapper.find('.sc-card').attributes('tabindex')).toBe('0')
+    wrapper.unmount()
+  })
+
+  it('clicking the life card goes to the life quote page', async () => {
+    vi.useFakeTimers()
+    const { wrapper, router } = await mountShowcase()
+    vi.advanceTimersByTime(7000)
+    await nextTick()
+    await wrapper.find('[data-category="life"]').trigger('click')
+    vi.useRealTimers()
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(router.currentRoute.value.path).toBe('/quote/life')
+    wrapper.unmount()
+  })
+
+  it('reduced motion shows the finished state immediately', async () => {
+    window.matchMedia = (q) => ({ matches: q.includes('prefers-reduced-motion'), addEventListener() {}, removeEventListener() {} })
+    const { wrapper } = await mountShowcase()
+    expect(wrapper.find('[data-testid="showcase"]').classes()).toContain('is-done')
+    wrapper.unmount()
+  })
+
+  it('wide screens with hover use the scatter layout; others use the compact grid', async () => {
+    window.matchMedia = (q) => ({ matches: q.includes('min-width: 1024px'), addEventListener() {}, removeEventListener() {} })
+    let { wrapper } = await mountShowcase()
+    expect(wrapper.find('[data-testid="showcase"]').classes()).not.toContain('sc-compact')
+    wrapper.unmount()
+    delete window.matchMedia
+    ;({ wrapper } = await mountShowcase())
+    expect(wrapper.find('[data-testid="showcase"]').classes()).toContain('sc-compact')
+    wrapper.unmount()
+  })
+
+  it('home keeps the three sections below the showcase with their links', async () => {
+    const { wrapper } = await setup('/')
+    for (const t of ['不用反覆填資料、切換頁面', '精選方案比價', '先免費比較，再決定要不要付費']) expect(wrapper.text()).toContain(t)
+    expect(wrapper.text()).not.toContain('產險類別導覽')
+    expect(wrapper.find('a[href="/checkout/car"]').exists()).toBe(true)
+    expect(wrapper.findAll('a[href="/select"]').length).toBeGreaterThanOrEqual(2)
+    wrapper.unmount()
+  })
+})
+
+describe('health and life insurance', () => {
+  it('select page shows all six categories', async () => {
+    const { wrapper } = await setup('/select')
+    for (const name of ['汽車險', '機車險', '旅平險', '住宅火險', '醫療險', '壽險']) expect(wrapper.text()).toContain(name)
+    wrapper.unmount()
+  })
+
+  it('health flow: conditions → compare (life insurers only) → recommend → decision', async () => {
+    const { wrapper, router } = await setup('/quote/health')
+    const text = () => wrapper.text()
+    await wrapper.find('#insuredAge').setValue('35')
+    await wrapper.find('#occupationClass').setValue('1')
+    await wrapper.find('form').trigger('submit')
+    await settle()
+    await wrapper.find('input[aria-label="預算上限"]').setValue('15000')
+    await wrapper.find('form').trigger('submit')
+    await settle()
+    await wrapper.findAll('button.chip-check').find((b) => b.text().includes('有家人要照顧')).trigger('click')
+    await wrapper.findAll('[role="radio"]')[1].trigger('click')
+    await wrapper.find('form').trigger('submit')
+    await settle()
+
+    expect(router.currentRoute.value.path).toBe('/compare/health')
+    expect(text()).toContain('住院醫療雜費')
+    expect(text()).toContain('估算')
+    const companyLabels = wrapper.findAll('label').map((l) => l.text()).filter((t) => /(人壽|產險)$/.test(t.trim()))
+    expect(companyLabels.length).toBeGreaterThan(0)
+    expect(companyLabels.every((t) => t.trim().endsWith('人壽'))).toBe(true)
+
+    await go(router, '/recommend/health')
+    expect(text()).toContain('最適合您')
+    expect(wrapper.findAll('article').length).toBe(3)
+
+    await go(router, '/decision/health?plans=health-chaoyang-basic,health-chaoyang-plus')
+    expect(text()).toContain('住院開刀')
+    expect(text()).toContain('保障差異摘要')
+    wrapper.unmount()
+  })
+
+  it('life decision page simulates a death claim capped at the sum insured', async () => {
+    localStorage.setItem('iw.conditions', JSON.stringify({ life: { basics: { insuredAge: 35, smoker: 'no', termYears: '20' }, budgetMin: null, budgetMax: 20000, requiredCoverages: [], lifestyle: ['family'], riskLevel: 'mid', completed: true } }))
+    const { wrapper } = await setup('/decision/life?plans=life-chaoyang-term10,life-chaoyang-family')
+    expect(wrapper.text()).toContain('疾病身故')
+    expect(wrapper.text()).toContain('NT$3,000,000') // 300 萬保額方案以保額為上限
+    expect(wrapper.text()).toContain('豁免保費') // 差異摘要：只有其中一個方案含豁免保費
     wrapper.unmount()
   })
 })
@@ -333,4 +480,95 @@ describe('glossary and assistant', () => {
     expect(wrapper.text()).toContain('保險公司先賠你')
     wrapper.unmount()
   })
+})
+
+describe('AI assistant conversational recommendation', () => {
+  const dialog = (w) => w.find('[aria-label="AI 比價助手"]')
+  async function tapQuick(w, label) {
+    const btn = dialog(w).findAll('[data-testid="assistant-quick"] button').find((b) => b.text().includes(label))
+    expect(btn, `quick reply ${label}`).toBeTruthy()
+    await btn.trigger('click')
+    await settle()
+  }
+  async function type(w, text) {
+    await dialog(w).find('input[aria-label="輸入問題"]').setValue(text)
+    await dialog(w).find('form').trigger('submit')
+    await settle()
+  }
+
+  it('home "問AI助手" opens the assistant and asks for the insurance type without leaving home', async () => {
+    const { wrapper, router } = await setup('/')
+    expect(wrapper.find('[data-testid="showcase-start"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="showcase-slogan"]').text()).toBe('不知道怎麼選？AI助手幫你選')
+    await wrapper.find('[data-testid="showcase-ask-ai"]').trigger('click')
+    await settle()
+    expect(dialog(wrapper).exists()).toBe(true)
+    expect(dialog(wrapper).text()).toContain('想找哪一種保險')
+    expect(router.currentRoute.value.path).toBe('/')
+    expect(wrapper.find('[data-testid="showcase-self-compare"]').attributes('href')).toBe('/select')
+    wrapper.unmount()
+  })
+
+  it('completes a car recommendation in the chat, shares conditions with compare, and keeps the conversation', async () => {
+    const { wrapper, router } = await setup('/select')
+    await wrapper.find('button[aria-label="開啟 AI 助手"]').trigger('click')
+    await settle()
+    await tapQuick(wrapper, '幫我挑保險')
+    await tapQuick(wrapper, '汽車險')
+    await type(wrapper, '35歲')
+    await type(wrapper, '3')
+    await type(wrapper, '80')
+    expect(dialog(wrapper).text()).toContain('預算上限')
+    await tapQuick(wrapper, '以內')
+    await tapQuick(wrapper, '車體損失險')
+    await tapQuick(wrapper, '完成')
+    await tapQuick(wrapper, '平衡')
+    const cards = dialog(wrapper).findAll('[data-testid="assistant-plans"] li')
+    expect(cards).toHaveLength(3)
+    expect(cards[0].text()).toMatch(/NT\$/)
+
+    const link = dialog(wrapper).findAll('a').find((a) => a.text().includes('查看完整比較'))
+    await link.trigger('click')
+    await settle()
+    expect(router.currentRoute.value.path).toBe('/compare/car')
+    expect(dialog(wrapper).exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('尚未輸入條件')
+
+    await wrapper.find('button[aria-label="開啟 AI 助手"]').trigger('click')
+    await settle()
+    expect(dialog(wrapper).findAll('[data-testid="assistant-plans"] li')).toHaveLength(3)
+    wrapper.unmount()
+  })
+
+  it('shows the hint bubble again after the assistant is closed or the hint is dismissed', async () => {
+    const wait = async (ms) => {
+      await new Promise((r) => setTimeout(r, ms))
+      await settle()
+    }
+    const hint = (w) => w.find('[data-testid="assistant-hint"]')
+    const { wrapper, router } = await setup('/select')
+    expect(hint(wrapper).exists()).toBe(false)
+    await wait(1600)
+    expect(hint(wrapper).text()).toContain('不知道怎麼選？AI助手幫你選')
+
+    // 點提示 → 開啟助手並開始對話；開著時不顯示提示
+    await hint(wrapper).find('button').trigger('click')
+    await settle()
+    expect(dialog(wrapper).text()).toContain('想找哪一種保險')
+    expect(hint(wrapper).exists()).toBe(false)
+
+    // 關閉助手後提示會再出現
+    await dialog(wrapper).find('button[aria-label="關閉"]').trigger('click')
+    await wait(1600)
+    expect(hint(wrapper).exists()).toBe(true)
+
+    // 按關閉只隱藏目前頁面，換頁後再出現
+    await wrapper.find('button[aria-label="關閉提示"]').trigger('click')
+    await settle()
+    expect(hint(wrapper).exists()).toBe(false)
+    await go(router, '/glossary')
+    await wait(1600)
+    expect(hint(wrapper).exists()).toBe(true)
+    wrapper.unmount()
+  }, 15000)
 })

@@ -8,6 +8,9 @@ export function amountShort(n) {
   return n.toLocaleString('zh-TW') + ' 元'
 }
 
+/** 保障項目的顯示值：有 text（例如豁免保費「失能後免繳」）就顯示文字，否則顯示保險金額 */
+export const coverageText = (c) => (c?.text ? c.text : amountShort(c?.amount))
+
 export const dateTW = (iso) => {
   if (!iso) return '—'
   const d = new Date(iso)

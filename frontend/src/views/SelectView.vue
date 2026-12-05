@@ -17,16 +17,16 @@ const cond = useConditionsStore()
       <div class="flex flex-col lg:flex-row justify-between lg:items-end gap-8 mb-12 md:mb-16">
         <h1 v-reveal class="hero-text font-black uppercase">
           選擇您要比較的<br />
-          <span class="italic font-light text-neutral-500">產險類別</span>
+          <span class="italic font-light text-neutral-500">保險類別</span>
         </h1>
         <p v-reveal="150" class="max-w-md text-neutral-600 leading-relaxed">
-          選好類別後，只要三個簡單步驟輸入條件，系統就會產生各家產險公司的比較結果。
+          選好類別後，只要三個簡單步驟輸入條件，系統就會產生各家保險公司的比較結果。
         </p>
       </div>
     </div>
 
     <section class="px-5 md:px-12 pb-20 md:pb-32">
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
         <div v-for="(c, i) in categories" :key="c.id" v-reveal="i * 100" class="selection-card group p-8 md:p-10 rounded-[32px] flex flex-col">
           <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-neutral-200 mb-8">
             <img :src="c.image" :alt="c.name" class="w-full h-full object-cover grayscale-reveal" />

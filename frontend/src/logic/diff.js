@@ -1,5 +1,5 @@
 // 保障差異摘要（decision-support）：只列出方案之間不同的項目
-import { money, amountShort } from './format'
+import { money, coverageText } from './format'
 
 /**
  * @param {object[]} plans 2–4 個方案
@@ -27,10 +27,10 @@ export function coverageDifferences(plans, coverageDefs) {
       continue
     }
     if (has.length === plans.length) {
-      const amounts = new Set(plans.map((p) => p.coverages[def.key].amount))
+      const amounts = new Set(plans.map((p) => coverageText(p.coverages[def.key])))
       const deds = new Set(plans.map((p) => p.coverages[def.key].deductible))
       if (amounts.size > 1) {
-        const parts = plans.map((p) => `${p.company.shortName} ${amountShort(p.coverages[def.key].amount)}`)
+        const parts = plans.map((p) => `${p.company.shortName} ${coverageText(p.coverages[def.key])}`)
         lines.push(`${def.label} 保額不同：${parts.join('、')}`)
       }
       if (deds.size > 1) {

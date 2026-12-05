@@ -9,6 +9,7 @@ import { coverageDifferences } from '@/logic/diff'
 import { validateBasics, validateBudget, validateStyle } from '@/logic/validate'
 import { parseTermText, searchTerms } from '@/logic/text'
 import { assistantReply } from '@/logic/assistant'
+import { nextTurn, currentStep } from '@/logic/assistantFlow'
 
 const car = categories.find((c) => c.id === 'car')
 const ctx = { coverageLabels: Object.fromEntries(car.coverages.map((c) => [c.key, c.label])), lifestyleLabels: {}, periodLabel: '年繳 ' }
@@ -114,6 +115,11 @@ describe('claim simulator', () => {
   it('full payout without deductible', () => {
     expect(simulateClaim(plan, 'thirdPartyProperty', 80000)).toMatchObject({ payout: 80000, outOfPocket: 0, reason: 'full' })
   })
+  it('life death claim never exceeds the sum insured; the rest is the protection gap', () => {
+    const life = { coverages: { death: { amount: 5000000, deductible: 0 } } }
+    expect(simulateClaim(life, 'death', 8000000)).toMatchObject({ payout: 5000000, outOfPocket: 3000000, reason: 'capped' })
+    expect(simulateClaim(life, 'accidentalDeath', 3000000)).toMatchObject({ payout: 0, reason: 'not-covered' })
+  })
   it('validates loss input', () => {
     expect(validateLoss(-1)).toBeTruthy()
     expect(validateLoss('abc')).toBeTruthy()
@@ -168,8 +174,86 @@ describe('assistant replies', () => {
   })
   it('guides recommendation requests', () => {
     expect(assistantReply('推薦機車險', terms).links[0].to).toBe('/quote/scooter')
+    expect(assistantReply('推薦壽險', terms).links[0].to).toBe('/quote/life')
+    expect(assistantReply('想比較醫療險', terms).links[0].to).toBe('/compare/health')
+    expect(assistantReply('出國的海外醫療要保多少', terms).links[0].to).toContain('travel')
   })
   it('lists topics for unknown questions', () => {
     expect(assistantReply('今天天氣如何', terms).text).toContain('目前我可以協助')
+  })
+})
+
+describe('assistant conversational flow', () => {
+  const fctx = (saved = {}) => ({ categories, terms, saved })
+  // 依序送出多個回合，回傳最後一回合
+  function run(inputs, ctx = fctx()) {
+    let state = null
+    let turn
+    for (const input of inputs) {
+      turn = nextTurn(state, typeof input === 'string' ? { text: input } : input, ctx)
+      state = turn.state
+    }
+    return turn
+  }
+
+  it('completes a health recommendation with quick replies and typed age', () => {
+    const t1 = run([{ value: 'cmd:start' }])
+    expect(t1.reply.text).toContain('哪一種保險')
+    expect(t1.reply.quick.filter((q) => q.value.startsWith('cat:'))).toHaveLength(6)
+    const t = run([{ value: 'cmd:start' }, { value: 'cat:health' }, '30', { value: 'opt:1' }, { value: 'budget:8000' }, { value: 'cov:' }, { value: 'risk:mid' }])
+    expect(t.state).toBeNull()
+    expect(t.result).toEqual({
+      categoryId: 'health',
+      reused: false,
+      conditions: { basics: { insuredAge: 30, occupationClass: '1' }, budgetMin: null, budgetMax: 8000, requiredCoverages: [], lifestyle: [], riskLevel: 'mid' },
+    })
+  })
+
+  it('produces conditions with the same keys as the quote form', () => {
+    const t = run(['推薦機車險', '25歲', { value: 'opt:125' }, '3', '2000元', { value: 'cov:theft,roadside' }, '保障優先'])
+    expect(Object.keys(t.result.conditions).sort()).toEqual(['basics', 'budgetMax', 'budgetMin', 'lifestyle', 'requiredCoverages', 'riskLevel'])
+    expect(t.result.conditions.basics).toEqual({ riderAge: 25, engineCc: '125', scooterAge: 3 })
+    expect(t.result.conditions.requiredCoverages).toEqual(['theft', 'roadside'])
+    expect(t.result.conditions.riskLevel).toBe('high')
+  })
+
+  it('extracts several facts from one sentence and only asks what is missing', () => {
+    const t = run(['我30歲想找醫療險，預算8000'])
+    expect(t.state.categoryId).toBe('health')
+    expect(t.state.basics.insuredAge).toBe(30)
+    expect(t.state.budgetMax).toBe(8000)
+    expect(currentStep(t.state, fctx())).toBe('field:occupationClass')
+    expect(t.reply.text).toContain('職業類別')
+  })
+
+  it('rejects out-of-range answers and asks again', () => {
+    const t = run([{ value: 'cmd:start' }, { value: 'cat:life' }, '90'])
+    expect(t.reply.text).toContain('20–70')
+    expect(currentStep(t.state, fctx())).toBe('field:insuredAge')
+    const ok = run([{ value: 'cmd:start' }, { value: 'cat:life' }, '35歲'])
+    expect(ok.state.basics.insuredAge).toBe(35)
+  })
+
+  it('answers a term question in the middle and repeats the current question', () => {
+    const t = run([{ value: 'cmd:start' }, { value: 'cat:car' }, '什麼是自負額'])
+    expect(t.reply.text).toContain('自負額')
+    expect(t.reply.text).toContain('主要駕駛人年齡')
+    expect(currentStep(t.state, fctx())).toBe('field:driverAge')
+  })
+
+  it('cancels and restarts', () => {
+    const c = run([{ value: 'cmd:start' }, { value: 'cat:car' }, '取消'])
+    expect(c.state).toBeNull()
+    const r = run([{ value: 'cmd:start' }, { value: 'cat:car' }, '重新開始'])
+    expect(r.state.categoryId).toBeNull()
+    expect(r.reply.text).toContain('哪一種保險')
+  })
+
+  it('offers to reuse saved conditions', () => {
+    const saved = { travel: { basics: { travelerAge: 28, tripDays: 5 }, budgetMin: null, budgetMax: 800, requiredCoverages: [], lifestyle: [], riskLevel: 'mid', completed: true } }
+    const ask = run([{ value: 'cmd:start' }, { value: 'cat:travel' }], fctx(saved))
+    expect(ask.reply.quick.map((q) => q.label)).toContain('沿用上次條件')
+    const t = run([{ value: 'cmd:start' }, { value: 'cat:travel' }, { value: 'cmd:reuse' }], fctx(saved))
+    expect(t.result).toMatchObject({ categoryId: 'travel', reused: true, conditions: { budgetMax: 800 } })
   })
 })

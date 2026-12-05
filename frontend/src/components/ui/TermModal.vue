@@ -11,7 +11,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
 <template>
   <Transition enter-active-class="transition duration-300" enter-from-class="opacity-0" leave-active-class="transition duration-200" leave-to-class="opacity-0">
-    <div v-if="catalog.activeTerm" class="fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-6" @click.self="catalog.closeTerm()">
+    <div v-if="catalog.activeTerm" class="fixed inset-0 z-[70] bg-black/40 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-6" @click.self="catalog.closeTerm()">
       <div class="bg-[#fdfaf7] w-full md:max-w-xl max-h-[85vh] overflow-y-auto rounded-t-[28px] md:rounded-[28px] p-7 md:p-10 shadow-2xl" role="dialog" aria-modal="true" :aria-label="catalog.activeTerm.name">
         <div class="flex justify-between items-start gap-6 mb-6">
           <div>

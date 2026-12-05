@@ -6,7 +6,7 @@ import SourceInfo from '@/components/ui/SourceInfo.vue'
 import LockedList from '@/components/ui/LockedList.vue'
 import FavoriteButton from '@/components/ui/FavoriteButton.vue'
 import { rowIsUniform } from '@/logic/filterSort'
-import { amountShort, money } from '@/logic/format'
+import { amountShort, coverageText, money } from '@/logic/format'
 import { FREE_LIMITS } from '@/config'
 
 // 並排比較表（plan-comparison: Side-by-side comparison table）
@@ -98,7 +98,7 @@ const colClass = (p) => (isSel(p) ? 'bg-[#2a2a2a]/[0.04]' : '')
                 <div v-if="p.coverages[row.key]" class="flex items-start gap-2">
                   <Icon icon="lucide:check" class="text-xl shrink-0" aria-label="有涵蓋" />
                   <div class="text-sm">
-                    <div class="font-semibold">{{ amountShort(p.coverages[row.key].amount) }}</div>
+                    <div class="font-semibold">{{ coverageText(p.coverages[row.key]) }}</div>
                     <div v-if="p.coverages[row.key].deductible" class="text-xs text-neutral-500">自負額 {{ money(p.coverages[row.key].deductible) }}</div>
                   </div>
                 </div>

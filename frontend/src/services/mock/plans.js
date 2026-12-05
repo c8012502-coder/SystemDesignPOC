@@ -1,4 +1,4 @@
-// 各公司產險方案模擬資料（design D4 Plan）
+// 各公司保險方案模擬資料（design D4 Plan）
 // - basePremium：基準條件下的保費（單位依類別 premiumPeriod），實際顯示金額由 logic/premium.js 依使用者條件估算
 // - coverages：{ 保障項目: { amount 保險金額, deductible 自負額 } }，未列出代表不涵蓋
 // - claimTerms / exclusions：第 1 項為免費摘要，其餘為付費解鎖內容；{{term:id}} 會渲染為術語連結
@@ -534,9 +534,252 @@ const firePlans = [
   },
 ]
 
+// ---------- 醫療險（人壽公司） ----------
+// roomFee、dailyCash 的 amount 為「每日」上限；其餘為每次事故上限
+const healthCommonClaims = ['需檢附診斷證明書、醫療費用收據正本與住院證明', '{{term:claimDeadline}}：自知悉保險事故起 2 年內申請']
+const healthCommonExclusions = ['{{term:exclusion}}：故意自殺、犯罪行為、戰爭', '美容整形、牙齒矯正、非因疾病之健康檢查']
+const waiver = (text = '失能後免繳') => ({ amount: 0, deductible: 0, text })
+
+const healthPlans = [
+  {
+    id: 'health-chaoyang-basic',
+    companyId: 'chaoyang',
+    name: '安康 實支基本型',
+    subtitle: '雜費實支＋手術',
+    basePremium: 4200,
+    coverages: {
+      roomFee: cov(1500),
+      hospitalMisc: cov(100000),
+      surgery: cov(60000),
+    },
+    claimTerms: ['住院醫療雜費採{{term:actualExpense}}，以收據金額理賠至上限', '新契約有 30 日{{term:waitingPeriod}}，期間內發病不賠', ...healthCommonClaims],
+    exclusions: ['門診手術不在承保範圍', ...healthCommonExclusions],
+    pros: ['保費低，適合預算有限的年輕族群', '雜費實支實付，補足健保自費項目'],
+    cons: ['不含門診手術', '雜費上限 10 萬，大病可能不足'],
+    lifestyleTags: ['commute'],
+    source: src('朝陽人壽', '2026-11-16'),
+  },
+  {
+    id: 'health-chaoyang-plus',
+    companyId: 'chaoyang',
+    name: '安康 全方位型',
+    subtitle: '高額雜費＋門診手術＋日額',
+    basePremium: 8600,
+    coverages: {
+      roomFee: cov(3000),
+      hospitalMisc: cov(300000),
+      surgery: cov(150000),
+      outpatientSurgery: cov(50000),
+      dailyCash: cov(2000),
+    },
+    claimTerms: ['雜費{{term:actualExpense}}與日額可「二擇一」或並行，理賠時自動以較高者計算', '新契約有 30 日{{term:waitingPeriod}}', ...healthCommonClaims],
+    exclusions: ['住院日額需連續住院 1 日以上', ...healthCommonExclusions],
+    pros: ['雜費上限 30 萬，涵蓋自費新藥與耗材', '含門診手術，微創手術也能賠', '有日額可補貼請假收入'],
+    cons: ['保費較高', '不含重大傷病一次金'],
+    lifestyleTags: ['family'],
+    badge: '熱門推薦',
+    source: src('朝陽人壽', '2026-11-16'),
+  },
+  {
+    id: 'health-yuanfan-critical',
+    companyId: 'yuanfan',
+    name: '遠航 重症守護',
+    subtitle: '重大傷病一次金＋雜費',
+    basePremium: 7800,
+    coverages: {
+      roomFee: cov(2000),
+      hospitalMisc: cov(150000),
+      surgery: cov(80000),
+      criticalIllness: cov(1000000),
+    },
+    claimTerms: ['取得健保{{term:criticalIllness}}證明即一次給付 100 萬', '重大傷病一次金有 90 日{{term:waitingPeriod}}', ...healthCommonClaims],
+    exclusions: ['投保前已存在之疾病不賠重大傷病一次金', ...healthCommonExclusions],
+    pros: ['重大傷病一次給付 100 萬，可支應長期治療', '雜費與手術也有基本保障'],
+    cons: ['重大傷病等待期長達 90 日', '不含門診手術與日額'],
+    lifestyleTags: ['family'],
+    source: src('遠帆人壽', '2026-11-21'),
+  },
+  {
+    id: 'health-yuanfan-lite',
+    companyId: 'yuanfan',
+    name: '遠航 高自負額型',
+    subtitle: '自負額換低保費',
+    basePremium: 2900,
+    coverages: {
+      roomFee: cov(1500),
+      hospitalMisc: cov(200000, 10000),
+      surgery: cov(100000, 10000),
+    },
+    claimTerms: ['每次住院先扣除{{term:deductible}} 1 萬元後理賠', ...healthCommonClaims],
+    exclusions: ['門診手術與住院日額不在承保範圍', ...healthCommonExclusions],
+    pros: ['保費最低', '雜費額度 20 萬，大額醫療仍有保障'],
+    cons: ['每次住院自負額 1 萬元，小額住院幾乎不賠', '不含門診手術'],
+    lifestyleTags: [],
+    source: src('遠帆人壽', '2026-11-21'),
+  },
+  {
+    id: 'health-changqing-outpatient',
+    companyId: 'changqing',
+    name: '長青 門診手術型',
+    subtitle: '門診手術＋住院日額',
+    basePremium: 5600,
+    coverages: {
+      roomFee: cov(2000),
+      hospitalMisc: cov(120000),
+      outpatientSurgery: cov(80000),
+      dailyCash: cov(1500),
+    },
+    claimTerms: ['門診手術（如白內障、骨折復位）以收據實支實付最高 8 萬', ...healthCommonClaims],
+    exclusions: ['住院手術費不另給付，僅以雜費理賠', ...healthCommonExclusions],
+    pros: ['門診手術額度最高', '運動傷害常見的門診手術有保障'],
+    cons: ['不含住院手術費', '雜費額度中等'],
+    lifestyleTags: ['outdoor'],
+    source: src('長青人壽', '2026-10-29'),
+  },
+  {
+    id: 'health-changqing-family',
+    companyId: 'changqing',
+    name: '長青 家庭安心型',
+    subtitle: '高額雜費＋日額＋重大傷病',
+    basePremium: 11200,
+    coverages: {
+      roomFee: cov(3000),
+      hospitalMisc: cov(400000),
+      surgery: cov(200000),
+      outpatientSurgery: cov(60000),
+      dailyCash: cov(3000),
+      criticalIllness: cov(500000),
+    },
+    claimTerms: ['雜費{{term:actualExpense}}上限 40 萬，並給付住院日額 3,000 元', '重大傷病一次金有 90 日{{term:waitingPeriod}}', ...healthCommonClaims],
+    exclusions: ['同一疾病出院後 14 日內再住院視為同一次住院', ...healthCommonExclusions],
+    pros: ['保障項目最齊全', '雜費、手術、日額額度皆為最高級距', '含重大傷病一次金'],
+    cons: ['保費最高', '年輕單身族可能過度投保'],
+    lifestyleTags: ['family'],
+    source: src('長青人壽', '2026-10-29'),
+  },
+]
+
+// ---------- 壽險（定期壽險，人壽公司） ----------
+const lifeCommonClaims = ['需檢附死亡證明書或失能診斷書、除戶戶籍謄本與受益人身分證明', '{{term:claimDeadline}}：自知悉保險事故起 2 年內申請']
+const lifeCommonExclusions = ['{{term:exclusion}}：要保人故意致被保險人於死、戰爭', '契約生效 2 年內故意自殺不賠（退還保單價值準備金）']
+
+const lifePlans = [
+  {
+    id: 'life-chaoyang-term10',
+    companyId: 'chaoyang',
+    name: '守護 定期壽險 300',
+    subtitle: '身故＋完全失能 300 萬',
+    basePremium: 3600,
+    coverages: {
+      death: cov(3000000),
+      disability: cov(3000000),
+    },
+    claimTerms: ['{{term:termLife}}：保障期間內身故或完全失能，給付 300 萬', ...lifeCommonClaims],
+    exclusions: ['保障期滿後無任何給付，也不退還保費', ...lifeCommonExclusions],
+    pros: ['保費最低', '投保手續簡單'],
+    cons: ['保額 300 萬，有房貸或子女可能不足', '無意外加倍與豁免保費'],
+    lifestyleTags: ['renter'],
+    source: src('朝陽人壽', '2026-11-18'),
+  },
+  {
+    id: 'life-chaoyang-family',
+    companyId: 'chaoyang',
+    name: '守護 家庭責任 1000',
+    subtitle: '高保額＋意外加倍＋豁免',
+    basePremium: 12800,
+    coverages: {
+      death: cov(10000000),
+      disability: cov(10000000),
+      accidentalDeath: cov(5000000),
+      waiver: waiver(),
+    },
+    claimTerms: ['意外身故時，身故保險金與意外身故附約合計最高 1,500 萬', '完全失能後{{term:premiumWaiver}}，保障持續有效', ...lifeCommonClaims],
+    exclusions: ['意外身故附約：酒駕、無照駕駛不賠', ...lifeCommonExclusions],
+    pros: ['保額 1,000 萬，足以涵蓋房貸與子女教育', '含意外身故加倍與豁免保費'],
+    cons: ['保費最高', '單身無負擔者可能過度投保'],
+    lifestyleTags: ['family'],
+    badge: '熱門推薦',
+    source: src('朝陽人壽', '2026-11-18'),
+  },
+  {
+    id: 'life-yuanfan-mortgage',
+    companyId: 'yuanfan',
+    name: '遠帆 房貸守護',
+    subtitle: '保額 600 萬＋豁免',
+    basePremium: 7400,
+    coverages: {
+      death: cov(6000000),
+      disability: cov(6000000),
+      waiver: waiver(),
+    },
+    claimTerms: ['保額可依房貸餘額每 5 年調降一次，保費同步降低', '完全失能後{{term:premiumWaiver}}', ...lifeCommonClaims],
+    exclusions: ['不含意外身故加倍給付', ...lifeCommonExclusions],
+    pros: ['保額可隨房貸遞減，保費越繳越少', '含豁免保費'],
+    cons: ['無意外加倍', '調降保額後無法再調高'],
+    lifestyleTags: ['family', 'commute'],
+    source: src('遠帆人壽', '2026-11-22'),
+  },
+  {
+    id: 'life-yuanfan-young',
+    companyId: 'yuanfan',
+    name: '遠帆 青年首張保單',
+    subtitle: '保額 500 萬＋意外加倍',
+    basePremium: 4800,
+    coverages: {
+      death: cov(5000000),
+      disability: cov(5000000),
+      accidentalDeath: cov(2000000),
+    },
+    claimTerms: ['意外身故額外給付 200 萬', '35 歲前投保享優惠費率，保費終身不調漲', ...lifeCommonClaims],
+    exclusions: ['意外身故附約：從事職業運動、高空彈跳等危險活動不賠', ...lifeCommonExclusions],
+    pros: ['保費與保額平衡，適合剛就業族群', '含意外身故加倍'],
+    cons: ['無豁免保費', '35 歲以上投保優惠消失'],
+    lifestyleTags: ['commute', 'outdoor'],
+    source: src('遠帆人壽', '2026-11-22'),
+  },
+  {
+    id: 'life-changqing-traveler',
+    companyId: 'changqing',
+    name: '長青 移動守護',
+    subtitle: '高額意外身故',
+    basePremium: 5200,
+    coverages: {
+      death: cov(4000000),
+      disability: cov(4000000),
+      accidentalDeath: cov(6000000),
+    },
+    claimTerms: ['海外意外身故同樣給付，全球有效', ...lifeCommonClaims],
+    exclusions: ['意外身故附約：戰爭地區、恐怖活動不賠', ...lifeCommonExclusions],
+    pros: ['意外身故合計最高 1,000 萬', '經常出差、出國者適用'],
+    cons: ['疾病身故只賠 400 萬', '無豁免保費'],
+    lifestyleTags: ['overseas', 'longTrip'],
+    source: src('長青人壽', '2026-10-31'),
+  },
+  {
+    id: 'life-changqing-smoker',
+    companyId: 'changqing',
+    name: '長青 彈性保額',
+    subtitle: '保額 800 萬＋豁免',
+    basePremium: 9600,
+    coverages: {
+      death: cov(8000000),
+      disability: cov(8000000),
+      waiver: waiver(),
+    },
+    claimTerms: ['結婚、生子時可免體檢增加保額 20%', '完全失能後{{term:premiumWaiver}}', ...lifeCommonClaims],
+    exclusions: ['不含意外身故加倍給付', ...lifeCommonExclusions],
+    pros: ['保額 800 萬，家庭責任期足夠', '人生階段改變可免體檢加保'],
+    cons: ['保費偏高', '無意外加倍'],
+    lifestyleTags: ['family'],
+    source: src('長青人壽', '2026-10-31'),
+  },
+]
+
 export const plans = [
   ...carPlans.map((p) => ({ ...p, categoryId: 'car' })),
   ...scooterPlans.map((p) => ({ ...p, categoryId: 'scooter' })),
   ...travelPlans.map((p) => ({ ...p, categoryId: 'travel' })),
   ...firePlans.map((p) => ({ ...p, categoryId: 'fire' })),
+  ...healthPlans.map((p) => ({ ...p, categoryId: 'health' })),
+  ...lifePlans.map((p) => ({ ...p, categoryId: 'life' })),
 ]
